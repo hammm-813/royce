@@ -7,7 +7,7 @@
 <title>Royce Japan サイトリニューアル案｜トップページ デザインカンプ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Shippori+Mincho+B1:wght@500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --midnight:#13203A;   /* RJ の看板の紺 */
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* proposal */
 .ribbon{background:#6E2A33;color:#fff;font-size:12px;text-align:center;padding:7px 16px}
-.proposal{position:fixed;right:14px;bottom:14px;z-index:80;background:#fff;color:var(--ink);font-size:11px;padding:8px 12px;border-left:3px solid #6E2A33;box-shadow:0 6px 18px rgba(19,32,58,.15);max-width:340px;line-height:1.6}
+.proposal{position:fixed;left:14px;bottom:14px;z-index:80;background:#fff;color:var(--ink);font-size:11px;padding:8px 12px;border-left:3px solid #6E2A33;box-shadow:0 6px 18px rgba(19,32,58,.15);max-width:340px;line-height:1.6}
 
 /* header */
 .top{background:var(--midnight);color:#E9E6DF;position:sticky;top:0;z-index:50;transition:box-shadow .3s}
@@ -167,6 +167,85 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
 .ft a:hover{color:#fff}
 .copy{margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:16px;font-size:11.5px;color:#7F879A}
 
+
+/* header v3 */
+.top{background:var(--midnight)}
+.menu-btn{border:1px solid rgba(255,255,255,.35);color:#fff;padding:9px 18px;font-size:13px;letter-spacing:.1em;transition:background .25s,color .25s}
+.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:#fff;color:var(--midnight)}
+.tools{margin-left:auto}
+/* overlay */
+.overlay{position:fixed;inset:76px 0 0;z-index:49;background:var(--midnight);color:#fff;overflow:auto;clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.overlay.show{clip-path:inset(0 0 0 0)}
+.ov-in{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;padding:64px 0}
+.ov-nav a{display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:clamp(22px,2.6vw,34px);font-weight:300;letter-spacing:.06em;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s,color .2s}
+.overlay.show .ov-nav a{opacity:1;transform:none}
+.overlay.show .ov-nav a:nth-child(2){transition-delay:.06s}.overlay.show .ov-nav a:nth-child(3){transition-delay:.12s}.overlay.show .ov-nav a:nth-child(4){transition-delay:.18s}.overlay.show .ov-nav a:nth-child(5){transition-delay:.24s}.overlay.show .ov-nav a:nth-child(6){transition-delay:.3s}
+.ov-nav em{font-family:var(--didone);font-size:15px;color:var(--vitrine)}
+.ov-nav a:hover{color:var(--vitrine)}
+.ov-side{color:#B9C0CE;font-size:14px;align-self:end}
+.ov-tel{display:block;font-family:var(--didone);font-size:44px;color:#fff;margin:6px 0}
+body.locked{overflow:hidden}
+
+/* hero v3 */
+.hero{position:relative}
+.hero-stage{position:relative;height:min(92vh,820px);min-height:560px;overflow:hidden}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;top:50%;right:6%;width:min(52vw,660px);aspect-ratio:1/1;translate:0 -50%;opacity:0;transition:opacity 1.4s ease}
+.slide img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:radial-gradient(closest-side,#000 48%,transparent 96%);mask-image:radial-gradient(closest-side,#000 48%,transparent 96%);transform:scale(1.08)}
+.slide.on{opacity:1}
+.slide.on img{animation:drift 7s ease-out both}
+@keyframes drift{from{transform:scale(1.16) rotate(-2deg)}to{transform:scale(1.04) rotate(0)}}
+.slide figcaption{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-family:var(--didone);font-size:15px;color:#C9CDD6}
+.hero-text{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.hero-text>*{pointer-events:auto}
+.hero-kicker{font-size:14px;color:var(--vitrine);letter-spacing:.14em}
+.word{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:clamp(48px,8.4vw,120px);line-height:1.15;letter-spacing:.04em;margin:18px 0 26px;min-height:1.2em;white-space:nowrap}
+.word .ch{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.18em);transition:opacity .9s ease,filter .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms)}
+.word.in .ch{opacity:1;filter:blur(0);transform:none}
+.word.out .ch{opacity:0;filter:blur(10px);transition-duration:.5s;transition-delay:calc(var(--i)*25ms)}
+.hero-lead{color:#B9C0CE;max-width:26em}
+.vlabel{position:absolute;z-index:2;left:max(14px,calc((100vw - 1240px)/2 - 44px));top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font-family:var(--didone);font-style:italic;font-size:15px;color:#8E97AA;letter-spacing:.1em;transition:opacity .4s}
+.hero-ctrl{position:absolute;z-index:3;right:max(32px,calc((100vw - 1240px)/2));bottom:36px;display:flex;align-items:center;gap:18px}
+.dots{display:flex;gap:8px}
+.dots button{width:34px;height:3px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.dots button::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.dots button.on::after{animation:fill var(--dur,6s) linear forwards}
+.hero.paused .dots button.on::after{animation:none;transform:scaleX(1)}
+@keyframes fill{to{transform:scaleX(1)}}
+.pause{border:1px solid rgba(255,255,255,.4);color:#fff;font-size:12.5px;padding:8px 16px}
+.pause:hover{background:#fff;color:var(--midnight)}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:28px;translate:-50% 0;font-family:var(--didone);font-style:italic;font-size:12px;color:#8E97AA;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue::after{content:"";width:1px;height:40px;background:linear-gradient(#8E97AA,transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.mq{background:var(--midnight);overflow:hidden;padding:26px 0;border-top:1px solid rgba(255,255,255,.08)}
+.mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{font-family:var(--didone);font-size:clamp(54px,8vw,110px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(198,180,151,.55);padding-right:.4em}
+.mq-light{background:var(--stone);border:0}
+.mq-light .mq-track{animation-direction:reverse;animation-duration:46s}
+.mq-light span{-webkit-text-stroke:1px rgba(19,32,58,.35)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* about with orbs */
+.about{position:relative;background:var(--midnight);color:#fff;padding:150px 0 170px;overflow:hidden}
+.about-in{position:relative;z-index:2;max-width:640px}
+.about h2{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:clamp(30px,3.6vw,48px);line-height:1.5;letter-spacing:.06em;margin-bottom:36px}
+.about p{color:#C9CDD6;line-height:2.2;margin-top:18px}
+.orb{position:absolute;border-radius:50%;object-fit:cover;opacity:.9;will-change:transform}
+.orb-a{width:300px;height:300px;right:8%;top:70px}
+.orb-b{width:180px;height:180px;left:7%;top:150px}
+.orb-c{width:220px;height:220px;right:-40px;bottom:-30px;opacity:.6}
+
+/* scroll text reveal */
+.rv-text{opacity:0;filter:blur(10px);transform:translateY(14px);transition:opacity 1s ease,filter 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv-text.in{opacity:1;filter:none;transform:none}
+
+.totop{position:fixed;right:18px;bottom:84px;z-index:60;width:52px;height:52px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(19,32,58,.18);opacity:0;pointer-events:none;transition:opacity .3s}
+.totop.show{opacity:1;pointer-events:auto}
+.totop svg{width:20px;height:20px;stroke:var(--midnight);fill:none;stroke-width:1.6}
+
 @media (max-width:1080px){
   .nav{display:none}
   .menu{display:grid;place-items:center;width:40px;height:40px;margin-left:auto}
@@ -179,6 +258,24 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
   .picks{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:720px){
+  .ov-in{grid-template-columns:1fr;padding:32px 0 48px}
+  .overlay{inset:64px 0 0}
+  .ov-tel{font-size:34px}
+  .hero-stage{height:auto;min-height:0;padding:0 0 96px}
+  .slides{position:relative;height:82vw}
+  .slide{right:auto;left:50%;width:84vw;translate:-50% -50%}
+  .hero-text{height:auto;margin-top:-6vw}
+  .word{font-size:13vw;margin:10px 0 18px}
+  .vlabel{top:40vw;left:10px}
+  .hero-ctrl{right:18px;bottom:28px}
+  .scroll-cue{display:none}
+  .about{padding:96px 0 280px}
+  .orb-a{width:180px;height:180px;right:-30px;top:auto;bottom:60px}
+  .orb-b{width:120px;height:120px;left:18px;top:auto;bottom:40px}
+  .orb-c{display:none}
+  .mq{padding:18px 0}
+  .totop{bottom:96px;width:46px;height:46px}
+
   .w{width:calc(100% - 36px)}
   .top .w{height:64px;gap:16px}
   .mark small,.tel{display:none}
@@ -207,9 +304,9 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
   .ft{grid-template-columns:1fr 1fr}
   .ft>div:first-child{grid-column:1/-1}
   .copy{flex-direction:column}
-  .proposal{left:10px;right:10px;bottom:10px;max-width:none}
+  .proposal{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.word .ch,.rv-text{opacity:1!important;filter:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -220,37 +317,53 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
 <header class="top" id="top">
   <div class="w">
     <a class="mark" href="#"><b>Royce Japan</b><small>上野・御徒町</small></a>
-    <nav class="nav" id="nav" aria-label="メインメニュー">
-      <a href="#new">新着腕時計</a>
-      <a href="#brands">ブランドから探す</a>
-      <a href="#brands">中古</a>
-      <a href="#picks">ジュエリー</a>
-      <a href="#shop">店舗案内</a>
-      <a href="#">ご利用案内</a>
-    </nav>
-    <button class="menu" id="menu" aria-label="メニューを開く" aria-expanded="false"><i></i></button>
     <div class="tools">
       <a class="tel" href="tel:0338320780">03-3832-0780</a>
       <a class="cart" href="#" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN">0</b></a>
+      <button class="menu-btn" id="menu" aria-controls="overlay" aria-expanded="false">メニュー</button>
     </div>
   </div>
 </header>
 
-<section class="hero">
-  <div class="w hero-in">
-    <div>
-      <h1><span>新作からレア物まで。</span><span>上野・御徒町の</span><span>ブランド時計店。</span></h1>
-      <p>ロレックス、シャネル、ジェイコブをはじめ、新品と中古のブランド時計をリーズナブルな価格で。落ち着いた店内で、実物を手に取って選べます。</p>
-      <p class="status" id="status"><i></i><span>営業時間 月〜土・祝 11:00〜18:00</span></p>
-      <div class="cta">
-        <a class="btn fill" href="#new">新着腕時計を見る</a>
-        <a class="btn line" href="#shop">お店への行き方</a>
-      </div>
+<div class="overlay" id="overlay" hidden>
+  <div class="w ov-in">
+    <nav aria-label="メインメニュー" class="ov-nav">
+      <a href="#new"><span>新着腕時計</span><em>New Arrivals</em></a>
+      <a href="#about"><span>私たちについて</span><em>About</em></a>
+      <a href="#brands"><span>ブランドから探す</span><em>Brands</em></a>
+      <a href="#picks"><span>スタッフのおすすめ</span><em>Staff's Choice</em></a>
+      <a href="#shop"><span>店舗案内</span><em>Shop</em></a>
+      <a href="#"><span>ご利用案内</span><em>Guide</em></a>
+    </nav>
+    <div class="ov-side">
+      <p>お電話でのお問い合わせ</p>
+      <a class="ov-tel" href="tel:0338320780">03-3832-0780</a>
+      <p>月〜土・祝 11:00〜18:00／日曜定休</p>
+      <p style="margin-top:24px">東京都台東区東上野1-1-2 ARAIBLD. 1F</p>
     </div>
-    <figure class="spot">
-      <img src="https://royce.cc/wp-content/uploads/2014/06/chanel_034.jpg" alt="シャネル J12 H1707 41mm セラミック クロノ ダイヤ">
-      <figcaption><b>Chanel J12 H1707</b>41mm セラミック クロノ ダイヤ（中古）¥2,950,000</figcaption>
-    </figure>
+  </div>
+</div>
+
+<section class="hero" id="hero" aria-roledescription="スライドショー" aria-label="おすすめの時計">
+  <div class="hero-stage">
+    <div class="slides" id="slides">
+      <figure class="slide on" data-word="白の、輝き。" data-label="Chanel J12"><img src="https://royce.cc/wp-content/uploads/2014/06/chanel_034.jpg" alt="シャネル J12 H1707 ダイヤ"><figcaption>Chanel J12 H1707　¥2,950,000（中古）</figcaption></figure>
+      <figure class="slide" data-word="受け継ぐ、一本。" data-label="Rolex"><img src="https://royce.cc/wp-content/uploads/2026/05/S__547119108.jpg" alt="ロレックス 69173 デイトジャスト"><figcaption>Rolex 69173 Datejust　¥975,000（中古）</figcaption></figure>
+      <figure class="slide" data-word="ほかに、ない。" data-label="Jacob &amp; Co."><img src="https://royce.cc/wp-content/uploads/2019/06/CIMG7637.jpg" alt="ジェイコブ JC-E8 エピック2"><figcaption>Jacob &amp; Co. JC-E8 Epic II　¥1,285,000</figcaption></figure>
+      <figure class="slide" data-word="光を、まとう。" data-label="Jewelry"><img src="https://royce.cc/wp-content/uploads/2026/11/labo003a.jpg" alt="ラボグロウンダイヤモンド テニスネックレス"><figcaption>Lab-grown Diamond Tennis Necklace　¥6,500,000</figcaption></figure>
+    </div>
+    <div class="w hero-text">
+      <p class="hero-kicker">上野・御徒町のブランド時計店</p>
+      <h1 class="word" id="word" aria-live="polite">白の、輝き。</h1>
+      <p class="hero-lead">ロレックス、シャネル、ジェイコブをはじめ、新品と中古のブランド時計をリーズナブルな価格で。</p>
+      <p class="status" id="status"><i></i><span>営業時間 月〜土・祝 11:00〜18:00</span></p>
+    </div>
+    <p class="vlabel" id="vlabel" aria-hidden="true">Chanel J12</p>
+    <div class="hero-ctrl">
+      <div class="dots" id="dots"></div>
+      <button class="pause" id="pause" type="button">停止</button>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span></div>
   </div>
   <div class="promise">
     <ul class="w">
@@ -262,10 +375,23 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
   </div>
 </section>
 
+<div class="mq" aria-hidden="true"><div class="mq-track"><span>Royce Japan　Ueno Okachimachi　Since 1993　</span><span>Royce Japan　Ueno Okachimachi　Since 1993　</span></div></div>
+
+<section class="about" id="about">
+  <img class="orb orb-a" data-speed="-0.12" src="https://royce.cc/wp-content/uploads/2013/10/roycetenpo1.jpg" alt="" loading="lazy">
+  <img class="orb orb-b" data-speed="0.10" src="https://royce.cc/wp-content/uploads/2026/05/S__547119109.jpg" alt="" loading="lazy">
+  <img class="orb orb-c" data-speed="-0.06" src="https://royce.cc/wp-content/uploads/2026/11/labo002-1.jpg" alt="" loading="lazy">
+  <div class="w about-in">
+    <h2 class="rv-text">1993年の創業から、<br>御徒町で。</h2>
+    <p>株式会社ロイスジャパンは、1993年に設立したブランド時計の専門店です。新品から中古、レアなモデル、ジュエリーまで、店頭で実物を手に取って選んでいただけます。</p>
+    <p>ご購入後のブレス調整や保証、ショッピングローンのご相談まで、ひとりのお客様に長くお付き合いできる店でありたいと考えています。</p>
+  </div>
+</section>
+
 <section class="showcase" id="new">
   <div class="w sc-head">
     <div>
-      <h2>新着腕時計</h2>
+      <h2 class="rv-text">新着腕時計</h2>
       <p>今週入荷したものから順に並べています。</p>
     </div>
     <div class="arrows">
@@ -346,7 +472,7 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
 
 <section class="sec">
   <div class="w split news">
-    <h2>お知らせ</h2>
+    <h2 class="rv-text">お知らせ</h2>
     <div>
       <ul><li><a href="#"><time>2026.12.11</time><span>年末・年始休業のお知らせ</span></a></li><li><a href="#"><time>2026.11.04</time><span>ビル停電検査による休業のお知らせ</span></a></li><li><a href="#"><time>2026.07.30</time><span>お盆期間休業のお知らせ</span></a></li><li><a href="#"><time>2026.06.27</time><span>台風7号8号接近に伴う短縮営業のお知らせ</span></a></li><li><a href="#"><time>2026.04.21</time><span>GW期間休業日のお知らせ</span></a></li></ul>
       <a class="more" href="#">過去のお知らせ</a>
@@ -354,7 +480,9 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
   </div>
 </section>
 
-<section class="sec" id="brands" style="padding-top:0">
+<div class="mq mq-light" aria-hidden="true"><div class="mq-track"><span>Chanel　Rolex　Jacob &amp; Co.　Cartier　Bvlgari　Hublot　Panerai　Omega　Franck Muller　</span><span>Chanel　Rolex　Jacob &amp; Co.　Cartier　Bvlgari　Hublot　Panerai　Omega　Franck Muller　</span></div></div>
+
+<section class="sec" id="brands">
   <div class="w">
     <div class="brand-tiles">
       <a class="bt" href="#"><img src="https://royce.cc/wp-content/uploads/2014/06/chanel_034.jpg" alt="シャネル" loading="lazy"><span>Chanel</span></a>
@@ -362,7 +490,7 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
       <a class="bt" href="#"><img src="https://royce.cc/wp-content/uploads/2019/06/CIMG7637.jpg" alt="ジェイコブ" loading="lazy"><span>Jacob &amp; Co.</span></a>
     </div>
     <div class="split">
-      <h2>ブランドから探す</h2>
+      <h2 class="rv-text">ブランドから探す</h2>
       <div>
         <ul class="index"><li><a href="#">Chanel</a></li><li><a href="#">Bvlgari</a></li><li><a href="#">Cartier</a></li><li><a href="#">Rolex</a></li><li><a href="#">Project X</a></li><li><a href="#">Pro Hunter</a></li><li><a href="#">Omega</a></li><li><a href="#">Jacob &amp; Co.</a></li><li><a href="#">Panerai</a></li><li><a href="#">Franck Muller</a></li><li><a href="#">Roberto Cavalli</a></li><li><a href="#">Aquanautic</a></li><li><a href="#">Audemars Piguet</a></li><li><a href="#">Breguet</a></li><li><a href="#">Bell &amp; Ross</a></li><li><a href="#">Jaeger-LeCoultre</a></li><li><a href="#">Hublot</a></li><li><a href="#">IWC</a></li><li><a href="#">Chopard</a></li><li><a href="#">Delacour</a></li><li><a href="#">Technomarine</a></li><li><a href="#">Evisu</a></li></ul>
         <div class="filters">
@@ -376,7 +504,7 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
 
 <section class="picks-sec" id="picks">
   <div class="w">
-    <h2>スタッフのおすすめ</h2>
+    <h2 class="rv-text">スタッフのおすすめ</h2>
     <p class="lead">あなただけの一本が、きっと見つかります。</p>
     <div class="picks">
       <a class="pick" href="#"><span class="pick-img"><img src="https://royce.cc/wp-content/uploads/2026/11/labo003a.jpg" alt="ラボグロウンダイヤモンド テニスネックレス" loading="lazy"></span><span class="pick-name">ラボグロウンダイヤモンド テニスネックレス</span><span class="pick-price"><span class="yen">¥</span>6,500,000</span></a>
@@ -394,7 +522,7 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
       <div class="store-map"><iframe title="Royce Japan の地図" loading="lazy" src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E6%9D%B1%E4%B8%8A%E9%87%8E1-1-2&output=embed"></iframe></div>
     </div>
     <div>
-      <h2>店舗案内</h2>
+      <h2 class="rv-text">店舗案内</h2>
       <dl>
         <dt>所在地</dt><dd>〒110-0015<br>東京都台東区東上野1-1-2 ARAIBLD. 1F</dd>
         <dt>アクセス</dt><dd>大江戸線 新御徒町駅 A1出口から徒歩30秒<br>JR御徒町駅から徒歩7分</dd>
@@ -429,24 +557,72 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
     <div class="copy"><span>個人情報の取り扱い／特定商取引法に基づく表記</span><span>© ROYCE JAPAN CO.,LTD.（リニューアル提案用カンプ）</span></div>
   </div>
 </footer>
+<a class="totop" id="totop" href="#hero" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <script>
 (function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var top=document.getElementById('top');
-  addEventListener('scroll',function(){top.classList.toggle('lift',scrollY>10)},{passive:true});
-  var menu=document.getElementById('menu'),nav=document.getElementById('nav');
-  menu.addEventListener('click',function(){var o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')});
-  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+  var totop=document.getElementById('totop');
+  addEventListener('scroll',function(){top.classList.toggle('lift',scrollY>10);totop.classList.toggle('show',scrollY>700)},{passive:true});
 
-  // 営業中かどうか（月〜土 11:00〜18:00、日曜定休。祝日は判定していない）
-  var st=document.getElementById('status'),s=st.querySelector('span');
+  // menu overlay
+  var menu=document.getElementById('menu'),ov=document.getElementById('overlay');
+  function setMenu(o){
+    menu.setAttribute('aria-expanded',o);menu.textContent=o?'閉じる':'メニュー';
+    document.body.classList.toggle('locked',o);
+    if(o){ov.hidden=false;requestAnimationFrame(function(){ov.classList.add('show')});ov.querySelector('a').focus({preventScroll:true})}
+    else{ov.classList.remove('show');setTimeout(function(){if(!ov.classList.contains('show'))ov.hidden=true},600)}
+  }
+  menu.addEventListener('click',function(){setMenu(menu.getAttribute('aria-expanded')!=='true')});
+  ov.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus()}});
+
+  // open status (Mon–Sat 11:00–18:00, Sunday closed; holidays not checked)
+  var st=document.getElementById('status'),sp=st.querySelector('span');
   var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
   var d=now.getDay(),m=now.getHours()*60+now.getMinutes();
-  if(d===0){s.textContent='本日は定休日です（月曜 11:00 から営業）'}
-  else if(m>=660&&m<1080){st.classList.add('open');s.textContent='ただいま営業中　本日 18:00 まで'}
-  else if(m<660){s.textContent='本日は 11:00 から営業します'}
-  else{s.textContent=(d===6?'本日の営業は終了しました（月曜 11:00 から）':'本日の営業は終了しました（明日 11:00 から）')}
+  if(d===0)sp.textContent='本日は定休日です（月曜 11:00 から営業）';
+  else if(m>=660&&m<1080){st.classList.add('open');sp.textContent='ただいま営業中　本日 18:00 まで'}
+  else if(m<660)sp.textContent='本日は 11:00 から営業します';
+  else sp.textContent=d===6?'本日の営業は終了しました（月曜 11:00 から）':'本日の営業は終了しました（明日 11:00 から）';
 
+  // hero slideshow with kinetic words
+  var hero=document.getElementById('hero'),slides=[].slice.call(document.querySelectorAll('.slide'));
+  var word=document.getElementById('word'),vlabel=document.getElementById('vlabel'),dots=document.getElementById('dots'),pause=document.getElementById('pause');
+  var DUR=6000,idx=0,timer=null,playing=!reduce;
+  function split(t){word.innerHTML='';[].forEach.call(t,function(c,k){var e=document.createElement('span');e.className='ch';e.style.setProperty('--i',k);e.textContent=c;word.appendChild(e)});void word.offsetWidth;word.classList.remove('out');word.classList.add('in')}
+  slides.forEach(function(sl,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'枚目：'+sl.dataset.label);b.addEventListener('click',function(){go(k,true)});dots.appendChild(b)});
+  var dotBtns=[].slice.call(dots.children);
+  dots.style.setProperty('--dur',DUR+'ms');
+  function go(n,user){
+    idx=(n+slides.length)%slides.length;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===idx)});
+    dotBtns.forEach(function(b,k){b.classList.remove('on');b.removeAttribute('aria-current')});void dots.offsetWidth;
+    dotBtns[idx].classList.add('on');dotBtns[idx].setAttribute('aria-current','true');
+    word.classList.add('out');vlabel.style.opacity=0;
+    setTimeout(function(){split(slides[idx].dataset.word);vlabel.textContent=slides[idx].dataset.label;vlabel.style.opacity=1},reduce?0:420);
+    if(playing)schedule();
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(function(){go(idx+1)},DUR)}
+  pause.addEventListener('click',function(){playing=!playing;pause.textContent=playing?'停止':'再生';hero.classList.toggle('paused',!playing);if(playing){go(idx)}else clearTimeout(timer)});
+  if(!playing){pause.textContent='再生';hero.classList.add('paused')}
+  split(slides[0].dataset.word);dotBtns[0].classList.add('on');dotBtns[0].setAttribute('aria-current','true');if(playing)schedule();
+
+  // scroll reveal for headings
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.3});
+  document.querySelectorAll('.rv-text').forEach(function(el){io.observe(el)});
+
+  // parallax orbs
+  var orbs=[].slice.call(document.querySelectorAll('.orb')),about=document.getElementById('about');
+  if(!reduce&&innerWidth>720){
+    var tick=false;
+    addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){
+      var r=about.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;
+      orbs.forEach(function(o){o.style.transform='translateY('+(c*parseFloat(o.dataset.speed))+'px)'});tick=false})},{passive:true});
+  }
+
+  // showcase
   var rail=document.getElementById('rail');
   function step(){var c=rail.querySelector('.piece');return c?c.getBoundingClientRect().width+24:300}
   document.getElementById('prev').addEventListener('click',function(){rail.scrollBy({left:-step()*2,behavior:'smooth'})});
