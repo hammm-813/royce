@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>GEMMYO 日本語サイト リニューアル案｜トップページ デザインカンプ</title>
+<title>Royce Japan サイトリニューアル案｜トップページ デザインカンプ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
@@ -141,7 +141,7 @@ section.blk{margin-bottom:80px}
 /* products */
 .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 22px}
 .card{position:relative}
-.card .ph{aspect-ratio:1/1;position:relative;overflow:hidden}
+.card .ph{aspect-ratio:4/3;position:relative;overflow:hidden}
 .card .ph svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover .ph svg{transform:scale(1.07) rotate(-3deg)}
 .card .labels{position:absolute;left:10px;top:10px;display:flex;gap:6px}
@@ -255,6 +255,25 @@ footer{background:#141A23;color:#AEB4BD;padding:64px 0 28px;font-size:12px}
 .hero-visual img.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-visual .collab{position:absolute;right:28px;top:26px;width:150px;opacity:.95}
 .src-note{font-size:11px;color:var(--mute);margin-top:18px}
+.ribbon{background:#7A2E3A;color:#fff;font-size:11.5px;text-align:center;padding:6px 12px;letter-spacing:.08em}
+.store .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) sepia(.12)}
+.store .photo{width:100%;aspect-ratio:746/300;object-fit:cover;display:block;margin-bottom:22px}
+.picks .pick{grid-template-columns:150px 1fr}
+.pick .lead2{font-family:var(--serif-ja);font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.brands li a .en{font-size:13.5px;letter-spacing:.1em}
+.contact-band{background:var(--ink);color:#fff;padding:56px 0}
+.contact-band .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;align-items:center}
+.contact-band h3{font-family:var(--serif-ja);font-weight:500;font-size:22px;letter-spacing:.14em}
+.contact-band h3 small{display:block;font-family:var(--serif-en);font-style:italic;color:var(--gold-l);font-size:15px;font-weight:400}
+.contact-band p{color:#BFC5CE;font-size:13px;margin-top:8px}
+.cb{border:1px solid #3A4250;padding:20px 22px;display:block;transition:border-color .3s}
+.cb:hover{border-color:var(--gold-l)}
+.cb small{display:block;font-size:11px;color:#BFC5CE;letter-spacing:.1em}
+.cb b{font-family:var(--serif-en);font-size:26px;font-weight:500;letter-spacing:.06em}
+.cb b.mail{font-size:18px}
+@media (max-width:768px){.contact-band .wrap{grid-template-columns:1fr}.picks .pick{grid-template-columns:110px 1fr}}
+.hero h1{font-size:33px;letter-spacing:.08em}
+@media (max-width:768px){.hero h1{font-size:25px}.add{padding:6px;font-size:10.5px}.prods .card:nth-child(9){display:none}}
 /* reveal */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
@@ -332,115 +351,31 @@ footer{background:#141A23;color:#AEB4BD;padding:64px 0 28px;font-size:12px}
 </head>
 <body>
 
-<!-- ============ SVG jewelry symbols (placeholder product art) ============ -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F4E3BF"/><stop offset=".45" stop-color="#C9A266"/><stop offset=".7" stop-color="#E8D2A4"/><stop offset="1" stop-color="#A4824C"/>
-    </linearGradient>
-    <linearGradient id="plat" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#B9C1CA"/><stop offset=".7" stop-color="#EEF1F4"/><stop offset="1" stop-color="#8F98A3"/>
-    </linearGradient>
-    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F7DCCF"/><stop offset=".45" stop-color="#C98E78"/><stop offset=".7" stop-color="#EFC7B5"/><stop offset="1" stop-color="#A86F5C"/>
-    </linearGradient>
-    <linearGradient id="dia" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#DCE6EF"/><stop offset="1" stop-color="#A9BACB"/>
-    </linearGradient>
-    <linearGradient id="sapph" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7C93D6"/><stop offset=".5" stop-color="#23397E"/><stop offset="1" stop-color="#101C47"/>
-    </linearGradient>
-    <linearGradient id="emer" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8FD3AE"/><stop offset=".5" stop-color="#1F7A52"/><stop offset="1" stop-color="#0D3F2A"/>
-    </linearGradient>
-  </defs>
-  <!-- solitaire ring -->
-  <symbol id="solitaire" viewBox="0 0 200 200">
-    <ellipse cx="100" cy="128" rx="50" ry="54" fill="none" stroke="var(--m,url(#gold))" stroke-width="8"/>
-    <path d="M90 78 L94 64 M110 78 L106 64" stroke="var(--m,url(#gold))" stroke-width="3"/>
-    <path d="M80 62 L120 62 L132 75 L100 110 L68 75 Z" fill="var(--s,url(#dia))" stroke="#8D9AA8" stroke-width=".8"/>
-    <path d="M68 75 H132 M80 62 L90 75 L100 62 L110 75 L120 62 M90 75 L100 110 L110 75" fill="none" stroke="#8D9AA8" stroke-width=".6" opacity=".8"/>
-  </symbol>
-  <!-- band -->
-  <symbol id="band" viewBox="0 0 200 200">
-    <ellipse cx="88" cy="104" rx="48" ry="56" fill="none" stroke="url(#plat)" stroke-width="12"/>
-    <ellipse cx="116" cy="112" rx="44" ry="50" fill="none" stroke="var(--m,url(#gold))" stroke-width="9"/>
-    <g fill="url(#dia)" stroke="#8D9AA8" stroke-width=".5"><circle cx="116" cy="62" r="3.4"/><circle cx="104" cy="63.5" r="3.4"/><circle cx="128" cy="63.5" r="3.4"/></g>
-  </symbol>
-  <!-- pendant -->
-  <symbol id="pendant" viewBox="0 0 200 200">
-    <path d="M30 22 C 50 110, 150 110, 170 22" fill="none" stroke="var(--m,url(#gold))" stroke-width="2" stroke-dasharray="3 2.4"/>
-    <circle cx="100" cy="88" r="5" fill="none" stroke="var(--m,url(#gold))" stroke-width="2.4"/>
-    <path d="M100 94 C 124 120, 126 146, 100 166 C 74 146, 76 120, 100 94 Z" fill="var(--s,url(#dia))" stroke="var(--m,url(#gold))" stroke-width="3.5"/>
-    <path d="M100 100 L100 160 M84 132 H116" stroke="#fff" stroke-width=".8" opacity=".7"/>
-  </symbol>
-  <!-- earrings -->
-  <symbol id="earring" viewBox="0 0 200 200">
-    <g>
-      <circle cx="66" cy="50" r="12" fill="var(--s,url(#dia))" stroke="var(--m,url(#gold))" stroke-width="3"/>
-      <path d="M66 62 V84" stroke="var(--m,url(#gold))" stroke-width="2.4"/>
-      <path d="M66 84 C 84 106, 84 136, 66 150 C 48 136, 48 106, 66 84 Z" fill="none" stroke="var(--m,url(#gold))" stroke-width="3.5"/>
-      <circle cx="66" cy="124" r="7" fill="var(--s,url(#dia))"/>
-    </g>
-    <g transform="translate(70 16)">
-      <circle cx="66" cy="50" r="12" fill="var(--s,url(#dia))" stroke="var(--m,url(#gold))" stroke-width="3"/>
-      <path d="M66 62 V84" stroke="var(--m,url(#gold))" stroke-width="2.4"/>
-      <path d="M66 84 C 84 106, 84 136, 66 150 C 48 136, 48 106, 66 84 Z" fill="none" stroke="var(--m,url(#gold))" stroke-width="3.5"/>
-      <circle cx="66" cy="124" r="7" fill="var(--s,url(#dia))"/>
-    </g>
-  </symbol>
-  <!-- bracelet -->
-  <symbol id="bracelet" viewBox="0 0 200 200">
-    <ellipse cx="100" cy="108" rx="76" ry="34" fill="none" stroke="var(--m,url(#gold))" stroke-width="6" transform="rotate(-12 100 108)"/>
-    <g fill="var(--s,url(#dia))" stroke="#8D9AA8" stroke-width=".5">
-      <circle cx="38" cy="136" r="5"/><circle cx="58" cy="144" r="5"/><circle cx="80" cy="148" r="5"/><circle cx="102" cy="147" r="5"/><circle cx="124" cy="141" r="5"/><circle cx="146" cy="131" r="5"/><circle cx="164" cy="117" r="5"/>
-    </g>
-  </symbol>
-  <!-- watch -->
-  <symbol id="watch" viewBox="0 0 200 200">
-    <path d="M78 20 H122 L118 62 H82 Z M82 138 H118 L122 182 H78 Z" fill="#3A2E26"/>
-    <path d="M86 28 H114 M86 40 H114 M86 160 H114 M86 172 H114" stroke="#5A4A3E" stroke-width="1"/>
-    <rect x="58" y="58" width="84" height="84" rx="14" fill="var(--m,url(#gold))"/>
-    <rect x="65" y="65" width="70" height="70" rx="9" fill="#FBF7EE"/>
-    <g stroke="#1C2430" stroke-width="1.4"><path d="M100 70 V76 M100 124 V130 M70 100 H76 M124 100 H130"/></g>
-    <path d="M100 100 L100 80 M100 100 L114 108" stroke="#1C2430" stroke-width="2" stroke-linecap="round"/>
-    <rect x="142" y="94" width="6" height="12" rx="2" fill="var(--m,url(#gold))"/>
-  </symbol>
-  <!-- three-stone -->
-  <symbol id="trilogy" viewBox="0 0 200 200">
-    <ellipse cx="100" cy="128" rx="50" ry="54" fill="none" stroke="var(--m,url(#plat))" stroke-width="7"/>
-    <circle cx="74" cy="78" r="11" fill="url(#dia)" stroke="#8D9AA8" stroke-width=".6"/>
-    <circle cx="126" cy="78" r="11" fill="url(#dia)" stroke="#8D9AA8" stroke-width=".6"/>
-    <path d="M100 52 L118 72 L100 96 L82 72 Z" fill="var(--s,url(#sapph))" stroke="#8D9AA8" stroke-width=".6"/>
-  </symbol>
-</svg>
+<div class="ribbon">これはリニューアル提案用のデザインカンプです。実際の販売サイトではありません（正規サイト：royce.cc）</div>
+<div class="proposal" role="note"><b>PROPOSAL</b>商品・価格・お知らせ・店舗情報は royce.cc より（2026/12/15時点）｜カート等はデモです</div>
 
-<div class="proposal" role="note"><b>PROPOSAL</b>リニューアル提案用デザインカンプ｜商品画像・名称・価格は gemmyo.com/ja より（12/15時点）｜お知らせ・スタッフコメントは例文です</div>
-
-<!-- ============ announce ============ -->
 <div class="announce">
   <div class="wrap">
-    <span><i></i>日本国内 送料無料</span>
-    <span><i></i>30日以内の交換・返品に対応</span>
-    <span><i></i>クリスマスのお届けは 12月20日ご注文分まで（ダミー）</span>
+    <span><i></i>全国一律 送料無料</span>
+    <span><i></i>新品3年保証・中古1年保証</span>
+    <span><i></i>ラッピング・ブレス調整 無料</span>
   </div>
 </div>
 
-<!-- ============ header ============ -->
 <header id="hd">
   <div class="wrap hd">
     <div class="hd-left">
-      <a href="#store">表参道店</a>
+      <a href="#store">店舗案内</a>
       <a href="#">ご利用案内</a>
-      <a href="#">よくあるご質問</a>
+      <a href="#">会社概要</a>
     </div>
-    <a class="logo" href="#" aria-label="GEMMYO トップ">
-      <div class="mk">GEMMYO</div>
-      <div class="sub">PARIS · TOKYO</div>
+    <a class="logo" href="#" aria-label="Royce Japan トップ">
+      <div class="mk">ROYCE</div>
+      <div class="sub">JAPAN · UENO OKACHIMACHI</div>
     </a>
     <div class="hd-right">
       <button class="burger" id="burger" aria-label="メニュー" aria-expanded="false"><i></i></button>
-      <a class="ic" href="#" aria-label="お電話">
+      <a class="ic" href="tel:0338320780" aria-label="お電話">
         <svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
         <span class="lbl">お電話</span>
       </a>
@@ -453,167 +388,161 @@ footer{background:#141A23;color:#AEB4BD;padding:64px 0 28px;font-size:12px}
         <span class="lbl">カート</span>
         <span class="badge num" id="cartN">0</span>
       </a>
-      <a class="ic reserve" href="#store">
-        <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
-        <span class="rl">来店予約</span>
+      <a class="ic reserve" href="#contact">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
+        <span class="rl">お問い合わせ</span>
       </a>
     </div>
   </div>
   <nav class="gnav" id="gnav" aria-label="グローバルナビゲーション">
     <ul class="wrap">
+      <li><a href="#new">新着腕時計</a></li>
+      <li><a href="#brands">ブランド一覧</a></li>
+      <li><a href="#">中古<em>USED</em></a></li>
       <li><a href="#">ジュエリー</a></li>
-      <li><a href="#">婚約指輪</a></li>
-      <li><a href="#">結婚指輪</a></li>
-      <li><a href="#">ギフト<em>NOËL</em></a></li>
-      <li><a href="#">時計</a></li>
-      <li><a href="#">メゾンについて</a></li>
       <li><a href="#store">店舗案内</a></li>
       <li><a href="#">ご利用案内</a></li>
+      <li><a href="#">会社概要</a></li>
     </ul>
   </nav>
 </header>
 
-<!-- ============ hero ============ -->
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow">Joyeux Noël 2026</div>
-        <h1>パリで生まれ、<br>適正な価格で。</h1>
-        <p class="lead">パリのアトリエで一つひとつ仕上げるジュエリーを、すべて価格を明示してご案内します。贈る相手と予算から、ゆっくりお選びください。</p>
+        <div class="eyebrow">Winter Sales 2026</div>
+        <h1>新作からレア物まで、<br>上野・御徒町で。</h1>
+        <p class="lead">ロレックス、シャネルをはじめとするブランド時計を、リーズナブルな価格で取り揃えています。落ち着いた店内で、ごゆっくり時計選びを。</p>
         <div class="hero-btns">
-          <a class="btn solid" href="#feat">クリスマスギフトを見る<span class="arr"></span></a>
-          <a class="btn ghost" href="#store">表参道店を予約</a>
+          <a class="btn solid" href="#new">新着腕時計を見る<span class="arr"></span></a>
+          <a class="btn ghost" href="#store">店舗案内</a>
         </div>
       </div>
       <div class="hero-visual">
-        <img class="hero-img" src="https://cdn.gemmyo.com/media/page-builder/image-6c6f6342b7f5c0df-l.jpg" alt="ジェミョ クリスマスセレクション">
-        <img class="collab" src="https://cdn.gemmyo.com/build/gemmyo-theme/images/bijoux_selection_cadeaux/collaboration/logo-blanc.png" alt="Gemmyo × Les Royaumes Imaginaires">
-        <div class="tag"><small>CHRISTMAS SELECTION</small><strong>大切な人へ、一生ものを</strong></div>
+        <img class="hero-img" src="https://royce.cc/wp-content/uploads/2013/10/roycetenpo1.jpg" alt="Royce Japan 店舗">
+        <div class="tag"><small>SINCE 1993</small><strong>JR御徒町駅 徒歩7分の路面店</strong></div>
       </div>
     </div>
     <div class="trust">
-      <div><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 13h5l4 4v5h-9z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><p><b>日本国内 送料無料</b><small>ギフトラッピングも無料</small></p></div>
-      <div><svg viewBox="0 0 32 32"><path d="M6 12a10 10 0 1 1-1 7"/><path d="M5 6v6h6"/></svg><p><b>30日以内の交換・返品</b><small>刻印入りも対象</small></p></div>
-      <div><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="9"/><path d="M12 6h8l-2 3h-4z"/></svg><p><b>サイズ直し 2回まで無料</b><small>ご購入後も安心</small></p></div>
-      <div><svg viewBox="0 0 32 32"><rect x="4" y="8" width="18" height="16" rx="2"/><path d="M22 14l6-4v12l-6-4"/></svg><p><b>来店・ビデオでご相談</b><small>表参道店 / オンライン</small></p></div>
+      <div><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 13h5l4 4v5h-9z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><p><b>全国一律 送料無料</b><small>最短1〜2日でお届け</small></p></div>
+      <div><svg viewBox="0 0 32 32"><path d="M16 3l10 4v8c0 7-5 12-10 14C11 27 6 22 6 15V7z"/><path d="M11 16l4 4 6-7"/></svg><p><b>新品3年・中古1年保証</b><small>一部商品を除く</small></p></div>
+      <div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><path d="M16 10v6l4 3"/></svg><p><b>ブレス調整 無料</b><small>ラッピングも無料</small></p></div>
+      <div><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="16" rx="2"/><path d="M4 13h24M8 19h6"/></svg><p><b>ショッピングローン</b><small>店頭・郵送で受付</small></p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ body ============ -->
 <div class="wrap body-grid">
   <main>
 
-    <!-- information -->
     <section class="blk rv" id="info">
       <div class="sec-hd">
         <h2><small>Information</small>お知らせ</h2>
-        <a class="more" href="#">お知らせ一覧<span class="arr"></span></a>
+        <a class="more" href="#">過去のお知らせ<span class="arr"></span></a>
       </div>
       <ul class="info">
-        <li><time class="num">2026.12.15</time><span class="cat store">店舗</span><span class="t">表参道店 年末年始の営業日のご案内（ダミー）</span><span class="chev"></span></li>
-        <li><time class="num">2026.12.10</time><span class="cat item">新作</span><span class="t">新コレクション「Art déco」が日本でもお求めいただけるようになりました（ダミー）</span><span class="chev"></span></li>
-        <li><time class="num">2026.12.03</time><span class="cat">サービス</span><span class="t">クリスマスにお届けできるご注文の締め切りについて（ダミー）</span><span class="chev"></span></li>
-        <li><time class="num">2026.11.27</time><span class="cat store">店舗</span><span class="t">表参道店にて婚約指輪の相談会を開催します（ダミー）</span><span class="chev"></span></li>
-        <li><time class="num">2026.11.20</time><span class="cat">サービス</span><span class="t">ビデオ相談の受付時間を延長しました（ダミー）</span><span class="chev"></span></li>
+        <li><time class="num">2026.12.11</time><span class="cat store">店舗</span><span class="t">年末・年始休業のお知らせ</span><span class="chev"></span></li>
+        <li><time class="num">2026.11.04</time><span class="cat store">店舗</span><span class="t">ビル停電検査による休業のお知らせ</span><span class="chev"></span></li>
+        <li><time class="num">2026.07.30</time><span class="cat store">店舗</span><span class="t">お盆期間休業のお知らせ</span><span class="chev"></span></li>
+        <li><time class="num">2026.06.27</time><span class="cat store">店舗</span><span class="t">台風7号8号接近に伴う短縮営業のお知らせ</span><span class="chev"></span></li>
+        <li><time class="num">2026.04.21</time><span class="cat store">店舗</span><span class="t">GW期間休業日のお知らせ</span><span class="chev"></span></li>
       </ul>
     </section>
 
-    <!-- features -->
     <section class="blk rv" id="feat">
       <div class="sec-hd">
-        <h2><small>Features</small>特集</h2>
+        <h2><small>Pick Up</small>人気のブランド</h2>
+        <a class="more" href="#brands">ブランド一覧<span class="arr"></span></a>
       </div>
       <div class="feat">
-        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/page-builder/image-c2d564e478ecd035-t.jpg" alt="クリスマスギフト"></div><div class="cap"><small>Gift Selection</small><b>クリスマスギフト</b></div></a>
-        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/static/videos/page-builder/homepage/noel-2026/poster-noel-2026-temps2-l.jpg" alt="数日以内にお届けできるジュエリー"></div><div class="cap"><small>Ready to Ship</small><b>すぐにお届けできるジュエリー</b></div></a>
-        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/page-builder/image-1d7c447f53de10f5-l.jpg" alt="Fleur de Givre 冬に咲く花"></div><div class="cap"><small>Variation</small><b>Fleur de Givre 冬に咲く花</b></div></a>
-        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/build/gemmyo-theme/images/homepage/slider-collections/collection-art-deco.jpg" alt="Art déco"></div><div class="cap"><small>New Collection</small><b>Art déco</b></div></a>
-        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/build/gemmyo-theme/images/homepage/universe/categorie-bagues-noel.jpg" alt="リング"></div><div class="cap"><small>Rings</small><b>リング</b></div></a>
-        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/build/gemmyo-theme/images/homepage/slider-collections/collection-montres.jpg" alt="Prima ウォッチ"></div><div class="cap"><small>Watches</small><b>Prima ウォッチ</b></div></a>
+        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2014/06/chanel_034.jpg" alt="シャネル J12"></div><div class="cap"><small>Chanel</small><b>シャネル J12</b></div></a>
+        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2026/05/S__547119108.jpg" alt="ロレックス"></div><div class="cap"><small>Rolex</small><b>ロレックス</b></div></a>
+        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2019/06/CIMG7637.jpg" alt="ジェイコブ"></div><div class="cap"><small>Jacob &amp; Co.</small><b>ジェイコブ</b></div></a>
+        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2026/11/labo003a.jpg" alt="ダイヤモンドジュエリー"></div><div class="cap"><small>Jewelry</small><b>ダイヤモンドジュエリー</b></div></a>
+        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2024/07/S__420503557.jpg" alt="エルメス"></div><div class="cap"><small>Hermès</small><b>エルメス</b></div></a>
+        <a class="tile" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2026/05/S__547119107.jpg" alt="中古腕時計"></div><div class="cap"><small>Pre-owned</small><b>中古腕時計</b></div></a>
         </div>
     </section>
 
-    <!-- new arrivals -->
     <section class="blk rv" id="new">
       <div class="sec-hd">
-        <h2><small>New Collection</small>新作 Art déco コレクション</h2>
-        <a class="more" href="#">新作をすべて見る<span class="arr"></span></a>
+        <h2><small>New Arrivals</small>新着腕時計</h2>
+        <a class="more" href="#">新着をすべて見る<span class="arr"></span></a>
       </div>
       <div class="prods">
         <article class="card">
-          <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/cache/product_414/3e/5a/5432839718f6e3bac66c3ccbbe97.jpg" alt="Art déco ROND 4 MM ピンクゴールド, ブルーグレーサファイア"><div class="labels"><span class="lb new">NEW</span></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
-          <div class="meta"><div class="col">Art déco</div><div class="nm">ROND 4 MM ピンクゴールド, ブルーグレーサファイア</div><div class="pr num">¥503,000</div></div>
+          <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2014/06/chanel_034.jpg" alt="CHANEL J12 H1707 41mm セラミック クロノ ダイヤ"><div class="labels"><span class="lb">USED</span></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
+          <div class="meta"><div class="col">CHANEL</div><div class="nm">J12 H1707 41mm セラミック クロノ ダイヤ</div><div class="pr num">¥2,950,000<small>税込</small></div></div>
         </article>
         <article class="card">
-          <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/cache/product_414/16/2d/32ba1ae1e9a35fce538cd7470f34.jpg" alt="Art déco OCTOGONAL イエローゴールド, ダイヤモンド"><div class="labels"><span class="lb new">NEW</span></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
-          <div class="meta"><div class="col">Art déco</div><div class="nm">OCTOGONAL イエローゴールド, ダイヤモンド</div><div class="pr num">¥1,071,000</div></div>
+          <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2026/05/S__547119107.jpg" alt="ROLEX 69173 デイトジャスト"><div class="labels"><span class="lb">USED</span></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
+          <div class="meta"><div class="col">ROLEX</div><div class="nm">69173 デイトジャスト</div><div class="pr num">¥975,000<small>税込</small></div></div>
         </article>
         <article class="card">
-          <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/cache/product_414/8b/15/8f45c76543291379bc55532ccf06.jpg" alt="Art déco ROND 5 MM ピンクゴールド, ロードライトガーネット"><div class="labels"><span class="lb new">NEW</span></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
-          <div class="meta"><div class="col">Art déco</div><div class="nm">ROND 5 MM ピンクゴールド, ロードライトガーネット</div><div class="pr num">¥523,000</div></div>
+          <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2022/07/CIMG7792.jpg" alt="CHANEL J12 H7419 33mm セラミック"><div class="labels"></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
+          <div class="meta"><div class="col">CHANEL</div><div class="nm">J12 H7419 33mm セラミック</div><div class="pr num">¥735,000<small>税込</small></div></div>
         </article>
         <article class="card">
-          <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/cache/product_414/65/6d/bc73568cd73840855a852bc3d87f.jpg" alt="Art déco ROND 4 MM ピンクゴールド, ルビー"><div class="labels"><span class="lb new">NEW</span></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
-          <div class="meta"><div class="col">Art déco</div><div class="nm">ROND 4 MM ピンクゴールド, ルビー</div><div class="pr num">¥503,000</div></div>
+          <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2021/10/CIMG7769.jpg" alt="CHANEL J12 H6784 33mm セラミック"><div class="labels"></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
+          <div class="meta"><div class="col">CHANEL</div><div class="nm">J12 H6784 33mm セラミック</div><div class="pr num">¥1,275,000<small>税込</small></div></div>
         </article>
         <article class="card">
-          <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/cache/product_414/ef/f9/ae54a366557597810eb63be31a00.jpg" alt="Art déco SOPHIE イエローゴールド, ダイヤモンド"><div class="labels"><span class="lb new">NEW</span></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
-          <div class="meta"><div class="col">Art déco</div><div class="nm">SOPHIE イエローゴールド, ダイヤモンド</div><div class="pr num">¥240,000</div></div>
+          <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2023/10/CIMG7809.jpg" alt="CHANEL J12 H6185 38mm ファントム"><div class="labels"></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
+          <div class="meta"><div class="col">CHANEL</div><div class="nm">J12 H6185 38mm ファントム</div><div class="pr num">¥935,000<small>税込</small></div></div>
         </article>
         <article class="card">
-          <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/cache/product_414/c7/14/6214e1594ff95d2150a3e9877b1e.jpg" alt="Art déco CAPUCINE PAVÉE イエローゴールド, ダイヤモンド"><div class="labels"><span class="lb new">NEW</span></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
-          <div class="meta"><div class="col">Art déco</div><div class="nm">CAPUCINE PAVÉE イエローゴールド, ダイヤモンド</div><div class="pr num">¥303,000</div></div>
+          <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2019/06/CIMG7637.jpg" alt="JACOB &amp; CO. JC-E8 47mm エピック2"><div class="labels"></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
+          <div class="meta"><div class="col">JACOB &amp; CO.</div><div class="nm">JC-E8 47mm エピック2</div><div class="pr num">¥1,285,000<small>税込</small></div></div>
+        </article>
+        <article class="card">
+          <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2019/06/CIMG7641.jpg" alt="JACOB &amp; CO. JC-E2CBCR 47mm エピック2"><div class="labels"></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
+          <div class="meta"><div class="col">JACOB &amp; CO.</div><div class="nm">JC-E2CBCR 47mm エピック2</div><div class="pr num">¥985,000<small>税込</small></div></div>
+        </article>
+        <article class="card">
+          <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2019/06/CIMG7604.jpg" alt="ROBERTO CAVALLI by FRANCK MULLER RV2L020M0111"><div class="labels"></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
+          <div class="meta"><div class="col">ROBERTO CAVALLI by FRANCK MULLER</div><div class="nm">RV2L020M0111</div><div class="pr num">¥110,000<small>税込</small></div></div>
+        </article>
+        <article class="card">
+          <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2019/06/CIMG7579.jpg" alt="ROBERTO CAVALLI by FRANCK MULLER RV1L041M0111"><div class="labels"></div><button class="fav" aria-label="お気に入りに追加"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add">カートに入れる</button></div>
+          <div class="meta"><div class="col">ROBERTO CAVALLI by FRANCK MULLER</div><div class="nm">RV1L041M0111</div><div class="pr num">¥79,800<small>税込</small></div></div>
         </article>
         </div>
-      <p class="src-note">商品画像・名称・価格：gemmyo.com/ja「Art déco」コレクションページより（2026年12月15日時点）</p>
+      <p class="src-note">店頭でも販売しているため、ご注文のタイミングによっては在庫切れの場合があります。</p>
     </section>
 
-    <!-- staff picks -->
     <section class="blk rv" id="picks">
       <div class="sec-hd">
-        <h2><small>Staff's Choice</small>表参道スタッフのおすすめ</h2>
+        <h2><small>Staff's Choice</small>スタッフのおすすめ</h2>
         <a class="more" href="#">もっと見る<span class="arr"></span></a>
       </div>
+      <p class="lead2" style="font-family:var(--serif-ja);color:var(--ink-2);margin:-8px 0 22px">あなただけの一本が、きっと見つかります。</p>
       <div class="picks">
-        <a class="pick" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/cache/product_500/52/16/777047b8797de85eefc7d8ae1bb3.jpg" alt="LADY CLOS イエローゴールド, ダイヤモンド"></div><div><div class="who"><i>S</i>表参道店 スタッフ S</div><q>初めてのクリスマスに。毎日つけても重たく見えない大きさです。</q><div class="nm">LADY CLOS イエローゴールド, ダイヤモンド</div><div class="pr num">¥138,000</div><div class="stk" style="font-size:11px;color:var(--gold)">数日以内にお届け</div></div></a>
-        <a class="pick" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/cache/product_500/97/f5/d61c24bf880d09e02dc6af7e60e2.jpg" alt="BABY EVERBLOOM 5 MM CAMAÏEU ピンクゴールド, アクアマリン"></div><div><div class="who"><i>M</i>表参道店 スタッフ M</div><q>アクアマリンの淡い青は、冬のニットにもよく映えます。</q><div class="nm">BABY EVERBLOOM 5 MM CAMAÏEU ピンクゴールド, アクアマリン</div><div class="pr num">¥142,000</div><div class="stk" style="font-size:11px;color:var(--gold)">数日以内にお届け</div></div></a>
-        <a class="pick" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/cache/product_500/b1/aa/bd029e44257f033236ab540bde23.jpg" alt="ENTAILLE S ホワイトゴールド"></div><div><div class="who"><i>K</i>表参道店 スタッフ K</div><q>刻みのある地金だけのリング。重ねづけの土台におすすめです。</q><div class="nm">ENTAILLE S ホワイトゴールド</div><div class="pr num">¥182,000</div><div class="stk" style="font-size:11px;color:var(--gold)">数日以内にお届け</div></div></a>
-        <a class="pick" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/media/cache/product_500/54/f1/ef5d18d55c5babf7f8e7f52d9ba7.jpg" alt="MINI EVERBLOOM ピンクゴールド, ダイヤモンド"></div><div><div class="who"><i>A</i>表参道店 スタッフ A</div><q>小ぶりなので、お仕事の日にも気兼ねなくつけていただけます。</q><div class="nm">MINI EVERBLOOM ピンクゴールド, ダイヤモンド</div><div class="pr num">¥212,000</div><div class="stk" style="font-size:11px;color:var(--gold)">数日以内にお届け</div></div></a>
+        <a class="pick" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2026/11/labo003-1.jpg" alt="ラボグロウンダイヤモンド テニスネックレス"></div><div><div class="who"><i>R</i>ジュエリー</div><div class="nm" style="font-size:14px;color:var(--ink);margin:6px 0 8px">ラボグロウンダイヤモンド テニスネックレス</div><div class="pr num">¥6,500,000<small style="font-size:10px;color:var(--mute);font-family:var(--sans)"> 税込</small></div></div></a>
+        <a class="pick" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2024/07/S__420503555-1.jpg" alt="エルメス オータクロア 40"></div><div><div class="who"><i>R</i>バッグ</div><div class="nm" style="font-size:14px;color:var(--ink);margin:6px 0 8px">エルメス オータクロア 40</div><div class="pr num">¥3,850,000<small style="font-size:10px;color:var(--mute);font-family:var(--sans)"> 税込</small></div></div></a>
+        <a class="pick" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2026/11/labo002-1.jpg" alt="ラボグロウンダイヤモンド テニスネックレス"></div><div><div class="who"><i>R</i>ジュエリー</div><div class="nm" style="font-size:14px;color:var(--ink);margin:6px 0 8px">ラボグロウンダイヤモンド テニスネックレス</div><div class="pr num">¥3,450,000<small style="font-size:10px;color:var(--mute);font-family:var(--sans)"> 税込</small></div></div></a>
+        <a class="pick" href="#"><div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2026/11/labo001-1.jpg" alt="ラボダイヤ テニスネックレス"></div><div><div class="who"><i>R</i>ジュエリー</div><div class="nm" style="font-size:14px;color:var(--ink);margin:6px 0 8px">ラボダイヤ テニスネックレス</div><div class="pr num">¥2,450,000<small style="font-size:10px;color:var(--mute);font-family:var(--sans)"> 税込</small></div></div></a>
         </div>
-      <p class="src-note">商品画像・名称・価格：gemmyo.com/ja「すぐにお届け可能なジュエリー」ページより（2026年12月15日時点）。スタッフ名・コメントは例文です。</p>
     </section>
 
-    <!-- store -->
     <section class="blk rv" id="store">
       <div class="sec-hd">
-        <h2><small>Boutique</small>店舗案内</h2>
+        <h2><small>Shop</small>店舗案内</h2>
       </div>
       <div class="store">
-        <div class="map" aria-label="地図（ダミー）">
-          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-            <rect width="400" height="300" fill="#ECE6DB"/>
-            <g stroke="#FBF9F5" stroke-width="14" fill="none"><path d="M-10 190 L410 120"/><path d="M120 -10 L180 310"/><path d="M280 -10 L300 310"/></g>
-            <g stroke="#FBF9F5" stroke-width="5" fill="none"><path d="M-10 80 L410 40"/><path d="M-10 260 L410 230"/><path d="M60 -10 L90 310"/><path d="M220 -10 L240 310"/><path d="M350 -10 L360 310"/></g>
-            <rect x="196" y="160" width="10" height="10" fill="#DCD3C4"/><rect x="250" y="70" width="24" height="18" fill="#DCD3C4"/><rect x="100" y="220" width="26" height="20" fill="#DCD3C4"/>
-            <circle cx="232" cy="148" r="34" fill="rgba(176,141,87,.15)"/>
-            <path d="M232 112 c-14 0 -24 10 -24 23 c0 17 24 37 24 37 s24 -20 24 -37 c0 -13 -10 -23 -24 -23z" fill="#1C2430"/>
-            <circle cx="232" cy="135" r="8" fill="#B08D57"/>
-            <text x="150" y="275" font-family="Noto Sans JP" font-size="11" fill="#8A8F98">表参道駅（地図はダミー）</text>
-          </svg>
-        </div>
+        <div class="map"><iframe title="Royce Japan 店舗の地図" loading="lazy" src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E6%9D%B1%E4%B8%8A%E9%87%8E1-1-2&output=embed"></iframe></div>
         <div class="txt">
-          <h3><small>Gemmyo Omotesando</small>表参道店</h3>
+          <h3><small>Royce Japan Ueno-Okachimachi</small>上野・御徒町本店</h3>
           <dl>
-            <dt>営業日</dt><dd>水曜〜日曜</dd>
-            <dt>営業時間</dt><dd class="num">11:00〜13:00 / 14:00〜19:00</dd>
-            <dt>ご相談</dt><dd>ご来店・ビデオ通話（どちらも予約制）</dd>
-            <dt>住所</dt><dd>東京都渋谷区神宮前 ○-○-○（正式情報に差し替え）</dd>
+            <dt>所在地</dt><dd>〒110-0015 東京都台東区東上野1-1-2 ARAIBLD. 1F</dd>
+            <dt>アクセス</dt><dd>JR御徒町駅 徒歩7分／大江戸線 新御徒町駅 A1出口 徒歩30秒</dd>
+            <dt>営業時間</dt><dd class="num">月〜土・祝 11:00〜18:00</dd>
+            <dt>定休日</dt><dd>日曜</dd>
+            <dt>TEL</dt><dd class="num">03-3832-0780</dd>
           </dl>
           <div class="btns">
-            <a class="btn solid" href="#">来店を予約する<span class="arr"></span></a>
-            <a class="btn ghost" href="#">ビデオ相談</a>
+            <a class="btn solid" href="tel:0338320780">電話で問い合わせる<span class="arr"></span></a>
+            <a class="btn ghost" href="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E6%9D%B1%E4%B8%8A%E9%87%8E1-1-2" target="_blank" rel="noopener">地図を開く</a>
           </div>
         </div>
       </div>
@@ -621,149 +550,125 @@ footer{background:#141A23;color:#AEB4BD;padding:64px 0 28px;font-size:12px}
 
   </main>
 
-  <!-- ============ sidebar ============ -->
   <aside>
     <div class="box">
-      <a class="side-bnr" href="#store"><small>Rendez-vous</small><b>来店予約</b><span>表参道店で、実物を手に取ってご相談いただけます。</span></a>
-      <a class="side-bnr light" href="#"><small>Size Guide</small><b>リングサイズの測り方</b><span>ご自宅で測れるガイドと無料のサイズゲージ。</span></a>
+      <a class="side-bnr" href="#"><small>Shopping Loan</small><b>ショッピングローン</b><span>ご来店のほか、遠方の方には申込用紙をお送りします。</span></a>
+      <a class="side-bnr light" href="#"><small>Blog</small><b>スタッフブログ</b><span>入荷情報や時計の豆知識をお届けします。</span></a>
     </div>
     <div class="box">
       <h4>CATEGORY<span>カテゴリから探す</span></h4>
       <ul>
-        <li><a href="#">リング<small>›</small></a></li>
-        <li><a href="#">ネックレス・ペンダント<small>›</small></a></li>
-        <li><a href="#">ピアス・イヤリング<small>›</small></a></li>
-        <li><a href="#">ブレスレット<small>›</small></a></li>
-        <li><a href="#">婚約指輪<small>›</small></a></li>
-        <li><a href="#">結婚指輪<small>›</small></a></li>
-        <li><a href="#">時計<small>›</small></a></li>
-        <li><a href="#">メンズ<small>›</small></a></li>
+        <li><a href="#">新品腕時計<small>›</small></a></li>
+        <li><a href="#">中古腕時計<small>›</small></a></li>
+        <li><a href="#">ジュエリー<small>›</small></a></li>
+        <li><a href="#">モバイル<small>›</small></a></li>
+        <li><a href="#">その他<small>›</small></a></li>
       </ul>
     </div>
     <div class="box budget">
-      <h4>BUDGET<span>ご予算から探す</span></h4>
+      <h4>BUDGET<span>ご予算から探す（税込）</span></h4>
       <ul>
-        <li><a href="#">〜 150,000円<small>›</small></a></li>
-        <li><a href="#">150,000 〜 300,000円<small>›</small></a></li>
-        <li><a href="#">300,000 〜 500,000円<small>›</small></a></li>
-        <li><a href="#">500,000円 〜<small>›</small></a></li>
+        <li><a href="#">〜 300,000円<small>›</small></a></li>
+        <li><a href="#">300,000 〜 1,000,000円<small>›</small></a></li>
+        <li><a href="#">1,000,000 〜 3,000,000円<small>›</small></a></li>
+        <li><a href="#">3,000,000円 〜<small>›</small></a></li>
+      </ul>
+    </div>
+    <div class="box brands" id="brands">
+      <h4>BRANDS<span>ブランドから探す</span></h4>
+      <ul>
+        <li><a href="#"><span class="en">CHANEL</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">BVLGARI</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">Cartier</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">ROLEX</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">PROJECT X</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">PRO HUNTER</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">OMEGA</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">JACOB &amp; CO.</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">PANERAI</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">FRANCK MULLER</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">ROBERTO CAVALLI</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">AQUANAUTIC</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">AUDEMARS PIGUET</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">BREGUET</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">BELL &amp; ROSS</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">JAEGER-LECOULTRE</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">HUBLOT</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">IWC</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">CHOPARD</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">DELACOUR</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">TECHNOMARINE</span><small>›</small></a></li>
+        <li><a href="#"><span class="en">EVISU</span><small>›</small></a></li>
       </ul>
     </div>
     <div class="box">
-      <h4>COLLECTION<span>コレクション</span></h4>
-      <ul>
-        <li><a href="#"><span class="en">Art déco</span><span class="nw">NEW</span></a></li>
-        <li><a href="#"><span class="en">EverBloom</span><small>›</small></a></li>
-        <li><a href="#"><span class="en">Paris 1901</span><small>›</small></a></li>
-        <li><a href="#"><span class="en">Ariane</span><small>›</small></a></li>
-        <li><a href="#"><span class="en">Gemmyorama</span><small>›</small></a></li>
-        <li><a href="#"><span class="en">AlterEgo</span><small>›</small></a></li>
-        <li><a href="#"><span class="en">Entaille</span><small>›</small></a></li>
-        <li><a href="#"><span class="en">Lefkos</span><small>›</small></a></li>
-        <li><a href="#"><span class="en">RétroMilano</span><small>›</small></a></li>
-        <li><a href="#"><span class="en">Prima</span><small>›</small></a></li>
-      </ul>
-    </div>
-    <div class="box">
-      <h4>INSTAGRAM<span>@gemmyo</span></h4>
+      <h4>INSTAGRAM<span>@royce_japan_collection</span></h4>
       <div class="insta">
-        <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/build/gemmyo-theme/images/homepage/slider-collections/collection-everbloom.jpg" alt=""></div>
-        <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/build/gemmyo-theme/images/homepage/slider-collections/collection-paris-1901.jpg" alt=""></div>
-        <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/build/gemmyo-theme/images/homepage/slider-collections/collection-ariane.jpg" alt=""></div>
-        <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/build/gemmyo-theme/images/homepage/slider-collections/collection-gemmyorama.jpg" alt=""></div>
-        <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/build/gemmyo-theme/images/homepage/slider-collections/collection-alterego.jpg" alt=""></div>
-        <div class="ph"><img class="ph-img" loading="lazy" src="https://cdn.gemmyo.com/build/gemmyo-theme/images/homepage/slider-collections/collection-lefkos-new.jpg" alt=""></div>
+        <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2026/05/S__547119109.jpg" alt=""></div>
+        <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2024/07/S__420503559.jpg" alt=""></div>
+        <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2022/07/CIMG7792.jpg" alt=""></div>
+        <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2026/11/labo003a.jpg" alt=""></div>
+        <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2019/06/CIMG7641.jpg" alt=""></div>
+        <div class="ph"><img class="ph-img" loading="lazy" src="https://royce.cc/wp-content/uploads/2024/07/S__420503562.jpg" alt=""></div>
       </div>
     </div>
   </aside>
 </div>
 
-<!-- official notice -->
 <div class="wrap">
   <div class="official rv">
     <svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 16.5v.5"/></svg>
-    <p><b>偽サイトにご注意ください。</b>当店の正規オンラインストアは <b>gemmyo.com</b> のみです。極端な値引きや銀行振込のみを求めるサイトでのご購入はお控えください。<a href="#">見分け方を見る</a></p>
+    <p><b>偽サイトにご注意ください。</b>当店の画像や会社情報を無断で使った偽サイトが確認されています。正規のオンラインストアは <b>royce.cc</b> のみです。不審なサイトでのご注文はお控えください。</p>
   </div>
 </div>
 
-<!-- newsletter -->
-<section class="news">
+<section class="contact-band" id="contact">
   <div class="wrap">
     <div>
-      <h3><small>Newsletter</small>新作とイベントのお知らせ</h3>
-      <p>新作の入荷、表参道店の相談会、ギフトの締め切りなどをメールでお届けします。</p>
+      <h3><small>Contact</small>お問い合わせ</h3>
+      <p>在庫の確認、ブレス調整、ショッピングローンのご相談はお気軽にどうぞ。</p>
     </div>
-    <form id="nl" novalidate>
-      <div class="row">
-        <input type="email" id="nlMail" placeholder="メールアドレス" aria-label="メールアドレス" required>
-        <button type="submit">登録する</button>
-      </div>
-      <label><input type="checkbox" id="nlAgree"> プライバシーポリシーに同意します</label>
-      <div class="ok" id="nlMsg" aria-live="polite"></div>
-    </form>
+    <a class="cb" href="tel:0338320780"><small>お電話（月〜土・祝 11:00〜18:00）</small><b class="num">03-3832-0780</b></a>
+    <a class="cb" href="mailto:roycejapan@royce.cc"><small>メール</small><b class="mail">roycejapan@royce.cc</b></a>
   </div>
 </section>
 
-<!-- footer -->
 <footer>
   <div class="wrap">
     <div class="ft">
       <div>
-        <div class="logo"><div class="mk">GEMMYO</div><div class="sub">PARIS · TOKYO</div></div>
-        <p>パリ発のジュエリーメゾン。<br>一人ひとりに寄り添う接客と、適正な価格を。</p>
+        <div class="logo"><div class="mk">ROYCE</div><div class="sub">JAPAN · UENO OKACHIMACHI</div></div>
+        <p>株式会社ロイスジャパン<br>〒110-0015 東京都台東区東上野1-1-2 ARAIBLD. 1F<br>古物商 東京都公安委員会許可 第306600806968号</p>
         <div class="sns">
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
-          <a href="#" aria-label="LINE"><svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.2 3 11.2c0 3.5 3.1 6.5 7.4 7.1L10 21l3.6-2.7C18 17.7 21 14.8 21 11.2 21 7.2 17 4 12 4z"/></svg></a>
+          <a href="https://www.instagram.com/royce_japan_collection/" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
         </div>
       </div>
-      <div><h5>商品</h5><ul><li><a href="#">ジュエリー</a></li><li><a href="#">婚約指輪</a></li><li><a href="#">結婚指輪</a></li><li><a href="#">時計</a></li><li><a href="#">ギフト</a></li></ul></div>
-      <div><h5>メゾン</h5><ul><li><a href="#">メゾンについて</a></li><li><a href="#">サヴォアフェール</a></li><li><a href="#">当社の石</a></li><li><a href="#">お知らせ</a></li></ul></div>
-      <div><h5>ご利用案内</h5><ul><li><a href="#">配送・送料</a></li><li><a href="#">交換・返品</a></li><li><a href="#">保証・修理</a></li><li><a href="#">サイズ直し</a></li><li><a href="#">よくあるご質問</a></li></ul></div>
-      <div><h5>お問い合わせ</h5><ul><li><a href="#">表参道店</a></li><li><a href="#">来店予約</a></li><li><a href="#">ビデオ相談</a></li><li>受付 火〜日 11:00〜19:00</li></ul></div>
+      <div><h5>商品</h5><ul><li><a href="#">新着腕時計</a></li><li><a href="#">ブランド一覧</a></li><li><a href="#">中古腕時計</a></li><li><a href="#">ジュエリー</a></li></ul></div>
+      <div><h5>ご利用案内</h5><ul><li><a href="#">送料・お届け</a></li><li><a href="#">保証</a></li><li><a href="#">お支払い方法</a></li><li><a href="#">返品について</a></li></ul></div>
+      <div><h5>店舗・会社</h5><ul><li><a href="#store">店舗案内</a></li><li><a href="#">会社概要</a></li><li><a href="#">スタッフブログ</a></li></ul></div>
+      <div><h5>お問い合わせ</h5><ul><li><a href="tel:0338320780">03-3832-0780</a></li><li><a href="mailto:roycejapan@royce.cc">メールで問い合わせ</a></li><li>定休日 日曜</li></ul></div>
     </div>
     <div class="copy">
-      <span>特定商取引法に基づく表記 ／ プライバシーポリシー ／ 利用規約</span>
-      <span>© 2026 GEMMYO — Renewal proposal mock</span>
+      <span>個人情報の取り扱い ／ 特定商取引法に基づく表記</span>
+      <span>© ROYCE JAPAN CO.,LTD. — Renewal proposal mock</span>
     </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  // header shrink
   var hd=document.getElementById('hd');
   addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>40)},{passive:true});
-
-  // mobile menu
   var bg=document.getElementById('burger'),nav=document.getElementById('gnav');
   bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
-
-  // favorites
-  document.querySelectorAll('.fav').forEach(function(b){
-    b.addEventListener('click',function(e){e.preventDefault();b.classList.toggle('on');
-      b.setAttribute('aria-label',b.classList.contains('on')?'お気に入りから外す':'お気に入りに追加')});
-  });
-
-  // add to cart
+  document.querySelectorAll('.fav').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();b.classList.toggle('on')})});
   var n=0,badge=document.getElementById('cartN');
   document.querySelectorAll('.add').forEach(function(b){
     b.addEventListener('click',function(e){e.preventDefault();n++;badge.textContent=n;
       badge.classList.add('bump');setTimeout(function(){badge.classList.remove('bump')},220);
-      b.textContent='カートに追加しました';b.classList.add('done');
+      b.textContent='カートに追加しました（デモ）';b.classList.add('done');
       setTimeout(function(){b.textContent='カートに入れる';b.classList.remove('done')},1600)});
   });
-
-  // newsletter
-  document.getElementById('nl').addEventListener('submit',function(e){
-    e.preventDefault();
-    var m=document.getElementById('nlMail').value.trim(),a=document.getElementById('nlAgree').checked,msg=document.getElementById('nlMsg');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){msg.textContent='メールアドレスの形式をご確認ください。';return}
-    if(!a){msg.textContent='プライバシーポリシーへの同意が必要です。';return}
-    msg.textContent='ご登録ありがとうございます（デモのため送信はされません）。';this.reset();
-  });
-
-  // reveal
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 })();
