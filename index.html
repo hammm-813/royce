@@ -7,7 +7,7 @@
 <title>Royce Japan サイトリニューアル案｜トップページ デザインカンプ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --midnight:#1A3478;   /* 看板の青を深くした色 */
@@ -377,6 +377,29 @@ body{font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.95;let
 .menu-btn{white-space:nowrap}
 @media (max-width:720px){.menu-btn{padding:9px 14px;letter-spacing:.06em}}
 .mark b,.still-img figcaption b,.slide figcaption,.piece-brand,.piece-name,.pick-name,.bt span,.index,.mq span,.vlabel{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+
+
+/* ===== 本文・価格・ボタンの高級感（第2案） ===== */
+body{font-family:var(--mincho);font-weight:400;font-size:15px;line-height:2.05;letter-spacing:.06em}
+.still .lead,.hero-lead,.about p,.news li a span,.store dl,.store small,.sc-head p,.feature-head p,.picks-sec .lead,.promise-w li,.ft p,.ft li,.sc-foot,.ov-side{font-family:var(--mincho);font-weight:400}
+.promise-w li b,.ft h3{font-family:var(--mincho);font-weight:500;letter-spacing:.1em}
+/* ボタン：明朝で字間を広く */
+.btn,.menu-btn,.pause,.filters a,.more,.sc-foot a,.piece-cart{font-family:var(--mincho);font-weight:500;letter-spacing:.2em}
+.btn{padding:16px 34px;font-size:13.5px}
+.status,.kicker,.hero-kicker{font-family:var(--mincho);font-weight:500;letter-spacing:.14em}
+/* 数字：Cormorant Garamond（高さのそろう数字） */
+.piece-price,.pick-price,.tel,.store .big-tel,.ov-tel,.news time,.cart b{font-family:var(--latin);font-weight:500;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1}
+.piece-price{font-size:31px;font-weight:600;letter-spacing:.02em}
+.pick-price{font-size:28px;font-weight:600;letter-spacing:.02em}
+.tel{font-size:21px;letter-spacing:.08em}
+.store .big-tel{font-size:46px;letter-spacing:.06em}
+.ov-tel{font-size:50px;letter-spacing:.06em}
+.news time{font-size:18px;letter-spacing:.08em}
+.yen{font-size:.6em;margin-right:.2em;vertical-align:.3em}
+.still-img figcaption{font-family:var(--mincho);font-weight:400}
+/* ごく小さいラベルだけゴシック */
+.piece-price .tax,.state,.ribbon,.proposal,.notice{font-family:var(--sans);font-weight:500}
+@media (max-width:720px){.piece-price{font-size:28px}.store .big-tel{font-size:38px}.ov-tel{font-size:40px}.btn{padding:15px 26px}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.word .ch,.rv-text{opacity:1!important;filter:none!important;transform:none!important}}
 </style>
