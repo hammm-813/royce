@@ -10,14 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Shippori+Mincho+B1:wght@500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --midnight:#13203A;   /* RJ の看板の紺 */
+  --midnight:#1A3478;   /* 看板の青を深くした色 */
   --midnight-2:#1B2B4B;
-  --vitrine:#C6B497;    /* 商品写真の背景のベージュ */
-  --stone:#ECEAE5;      /* 地色：冷たいストーン */
-  --ink:#1A1D24;
-  --brass:#A07C45;
-  --sign:#4C6FD1;       /* 看板の青。営業中の点だけに使う */
-  --muted:#6B6A66;
+  --vitrine:#EDF1F9;    /* 淡い青 */
+  --stone:#FFFFFF;
+  --ink:#16213F;
+  --brass:#2F55C8;
+  --sign:#2F55C8;
+  --muted:#66708A;
   --didone:"Bodoni Moda", "Zen Kaku Gothic New", serif;
   --gothic:"Zen Kaku Gothic New", system-ui, sans-serif;
 }
@@ -37,19 +37,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* header */
 .top{background:var(--midnight);color:#E9E6DF;position:sticky;top:0;z-index:50;transition:box-shadow .3s}
-.top.lift{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.top.lift{box-shadow:0 8px 24px rgba(26,52,120,.08)}
 .top .w{display:flex;align-items:center;gap:40px;height:76px}
 .mark{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
-.mark b{font-family:var(--didone);font-weight:500;font-size:28px;letter-spacing:.02em;color:#fff}
-.mark small{font-size:11px;color:#9FA7B8;letter-spacing:.12em}
+.mark b{font-family:var(--didone);font-weight:500;font-size:28px;letter-spacing:.02em;color:var(--midnight)}
+.mark small{font-size:11px;color:var(--muted);letter-spacing:.12em}
 .nav{display:flex;gap:26px;font-size:13.5px;margin-left:auto}
 .nav a{color:#C9CDD6;padding:4px 0;border-bottom:1px solid transparent}
 .nav a:hover{color:#fff;border-color:var(--brass)}
 .tools{display:flex;align-items:center;gap:18px;font-size:13px}
-.tel{font-family:var(--didone);font-size:18px;color:#fff;letter-spacing:.02em}
-.cart{display:flex;align-items:center;gap:8px;color:#C9CDD6}
+.tel{font-family:var(--didone);font-size:18px;color:var(--midnight);letter-spacing:.02em}
+.cart{display:flex;align-items:center;gap:8px;color:var(--midnight)}
 .cart svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4}
-.cart b{font-family:var(--didone);font-weight:500;color:#fff;min-width:1ch;transition:transform .2s}
+.cart b{font-family:var(--didone);font-weight:500;color:var(--midnight);min-width:1ch;transition:transform .2s}
 .cart b.bump{transform:scale(1.5)}
 .menu{display:none}
 
@@ -64,7 +64,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .status.open i{background:var(--sign);box-shadow:0 0 0 4px rgba(76,111,209,.25)}
 .cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
 .btn{display:inline-block;padding:14px 26px;font-size:14px;letter-spacing:.06em;transition:background .25s,color .25s}
-.btn.fill{background:var(--vitrine);color:var(--midnight)}
+.btn.fill{background:#fff;color:var(--midnight)}
 .btn.fill:hover{background:#fff}
 .btn.line{border:1px solid rgba(255,255,255,.35);color:#fff}
 .btn.line:hover{background:#fff;color:var(--midnight)}
@@ -84,10 +84,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* showcase */
 .showcase{background:var(--vitrine);padding:96px 0 88px}
 .sc-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:44px}
-.sc-head h2,.sec h2{font-weight:400;font-size:30px;letter-spacing:.08em;line-height:1.4}
-.sc-head p{color:#4E463A;margin-top:6px;font-size:14px}
+.sc-head h2,.sec h2{color:var(--midnight);font-weight:400;font-size:30px;letter-spacing:.08em;line-height:1.4}
+.sc-head p{color:#5A6485;margin-top:6px;font-size:14px}
 .arrows{display:flex;gap:8px}
-.arrows button{width:52px;height:52px;border:1px solid rgba(26,29,36,.35);display:grid;place-items:center;transition:background .2s}
+.arrows button{width:52px;height:52px;border:1px solid rgba(26,52,120,.35);color:var(--midnight);display:grid;place-items:center;transition:background .2s}
 .arrows button:hover{background:var(--midnight);color:#fff;border-color:var(--midnight)}
 .arrows svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4}
 .rail{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:calc((min(1240px,100vw - 64px) - 72px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(32px,calc((100vw - 1240px)/2)) 8px;scrollbar-width:none;scroll-padding-inline:max(32px,calc((100vw - 1240px)/2))}
@@ -99,28 +99,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           mask-image:radial-gradient(closest-side at 50% 50%,#000 42%,transparent 88%);
   transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .piece-img:hover img{transform:scale(1.26)}
-.piece-brand{font-family:var(--didone);font-style:italic;font-size:15px;color:#4E463A;margin-top:6px}
+.piece-brand{font-family:var(--didone);font-style:italic;font-size:15px;color:#5A6485;margin-top:6px}
 .piece-name{font-weight:400;font-size:14px;line-height:1.6;min-height:3.2em}
-.piece-price{font-family:var(--didone);font-size:30px;font-weight:400;margin-top:8px;letter-spacing:.01em;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
-.piece-price .tax{font-family:var(--gothic);font-size:11px;color:#4E463A}
-.state{font-family:var(--gothic);font-size:11px;margin-left:auto;padding:1px 8px;border:1px solid rgba(26,29,36,.4)}
-.state.new{background:var(--midnight);color:#fff;border-color:var(--midnight)}
+.piece-price{color:var(--midnight);font-family:var(--didone);font-size:30px;font-weight:400;margin-top:8px;letter-spacing:.01em;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.piece-price .tax{font-family:var(--gothic);font-size:11px;color:#5A6485}
+.state{font-family:var(--gothic);font-size:11px;margin-left:auto;padding:1px 8px;border:1px solid rgba(26,52,120,.4);color:var(--midnight)}
+.state.new{background:var(--brass);color:#fff;border-color:var(--brass)}
 .piece-cart{margin-top:12px;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:2px}
 .piece-cart.done{color:var(--brass);border-color:var(--brass)}
-.sc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px;font-size:13px;color:#4E463A}
+.sc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px;font-size:13px;color:#5A6485}
 .sc-foot a{color:var(--ink);border-bottom:1px solid var(--ink)}
 
 /* sections on stone */
 .sec{padding:96px 0}
 .split{display:grid;grid-template-columns:280px 1fr;gap:56px}
 .news ul{list-style:none}
-.news li a{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid #D6D2CA}
+.news li a{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid #E3E8F2}
 .news li a:hover span{color:var(--midnight);text-decoration:underline;text-underline-offset:4px}
 .news time{font-family:var(--didone);font-size:17px;color:var(--muted)}
 .more{display:inline-block;margin-top:22px;font-size:13px;border-bottom:1px solid var(--ink)}
 
 .brand-tiles{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;margin-bottom:56px}
-.bt{position:relative;display:block;overflow:hidden;background:var(--vitrine);aspect-ratio:4/5}
+.bt{position:relative;display:block;overflow:hidden;background:#EDF1F9;aspect-ratio:4/5}
 .bt:first-child{aspect-ratio:auto}
 .bt img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .bt:hover img{transform:scale(1.05)}
@@ -129,7 +129,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .index a{color:var(--ink);transition:color .2s}
 .index a:hover{color:var(--brass)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-.filters a{font-size:13px;padding:8px 16px;border:1px solid #BDB8AE;transition:all .2s}
+.filters a{font-size:13px;padding:8px 16px;border:1px solid #C9D3EA;color:var(--midnight);transition:all .2s}
 .filters a:hover{background:var(--midnight);color:#fff;border-color:var(--midnight)}
 
 /* picks */
@@ -137,7 +137,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .picks-sec h2{color:#fff;font-weight:400;font-size:30px;letter-spacing:.08em;line-height:1.4}
 .picks-sec .lead{color:#B9C0CE;margin-top:8px}
 .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px}
-.pick-img{display:block;aspect-ratio:3/4;overflow:hidden;background:#0F1A30}
+.pick-img{display:block;aspect-ratio:3/4;overflow:hidden;background:#12265A}
 .pick-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .pick:hover .pick-img img{transform:scale(1.05)}
 .pick-name{display:block;margin-top:16px;font-size:14px;color:#D7DBE3;line-height:1.6}
@@ -146,20 +146,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* store */
 .store{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
 .store-photo img{width:100%;aspect-ratio:746/300;object-fit:cover}
-.store-map{margin-top:20px;aspect-ratio:16/8;background:#D6D2CA}
+.store-map{margin-top:20px;aspect-ratio:16/8;background:#EDF1F9}
 .store-map iframe{width:100%;height:100%;border:0;filter:grayscale(.6) contrast(1.05)}
 .store dl{display:grid;grid-template-columns:96px 1fr;gap:12px 20px;margin-top:24px;font-size:14.5px}
 .store dt{color:var(--muted)}
-.store .big-tel{display:block;font-family:var(--didone);font-size:40px;margin-top:28px;color:var(--midnight)}
+.store .big-tel{color:var(--brass);display:block;font-family:var(--didone);font-size:40px;margin-top:28px;color:var(--midnight)}
 .store small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
 
-.notice{background:#E2DED6;font-size:13px;color:#3F3E3A}
+.notice{background:#F2F5FB;font-size:13px;color:#3F3E3A}
 .notice .w{padding:18px 0;display:flex;gap:14px;align-items:baseline}
 .notice b{color:#6E2A33;font-weight:500;white-space:nowrap}
 
 footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13px}
 .ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
-.ft .mark b{font-size:32px}
+.ft .mark b{font-size:32px;color:#fff}
 .ft p{margin-top:16px;line-height:1.9}
 .ft h3{color:#fff;font-weight:500;font-size:13px;margin-bottom:12px}
 .ft ul{list-style:none}
@@ -168,10 +168,36 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
 .copy{margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:16px;font-size:11.5px;color:#7F879A}
 
 
+/* static hero */
+.still{background:#fff;padding:56px 0 0}
+.still-in{display:grid;grid-template-columns:5fr 6fr;align-items:center;gap:40px;min-height:600px}
+.still h1{font-family:"Shippori Mincho B1",serif;font-weight:500;color:var(--midnight);font-size:clamp(34px,4.4vw,60px);line-height:1.45;letter-spacing:.05em}
+.still h1 span{display:block;white-space:nowrap}
+.still .kicker{color:var(--brass);font-size:14px;letter-spacing:.12em;margin-bottom:20px}
+.still .lead{color:var(--muted);margin-top:24px;max-width:30em}
+.still .status{color:var(--ink);border-color:#D5DDEE}
+.still .status i{background:#AAB3C6}
+.still .status.open i{background:var(--brass);box-shadow:0 0 0 4px rgba(47,85,200,.18)}
+.still .btn.fill{background:var(--midnight);color:#fff}
+.still .btn.fill:hover{background:var(--brass)}
+.still .btn.line{border:1px solid var(--midnight);color:var(--midnight)}
+.still .btn.line:hover{background:var(--midnight);color:#fff}
+.still-img{position:relative;margin:0}
+.still-img img{width:100%;aspect-ratio:1/1;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 98%);mask-image:radial-gradient(closest-side,#000 55%,transparent 98%)}
+.still-img figcaption{text-align:center;font-size:12.5px;color:var(--muted);margin-top:-3%}
+.still-img figcaption b{display:block;font-family:var(--didone);font-weight:400;font-size:24px;color:var(--midnight)}
+.promise-w{border-top:1px solid #E3E8F2;border-bottom:1px solid #E3E8F2;margin-top:48px}
+.promise-w ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.promise-w li{padding:22px 0;font-size:13.5px;color:var(--muted)}
+.promise-w li b{display:block;color:var(--midnight);font-weight:500;font-size:15px}
+.feature{background:var(--midnight);color:#fff}
+.feature-head{padding-top:80px}
+.feature-head h2{font-weight:400;font-size:30px;letter-spacing:.08em;color:#fff}
+.feature-head p{color:#B9C6E8;margin-top:6px;font-size:14px}
 /* header v3 */
-.top{background:var(--midnight)}
-.menu-btn{border:1px solid rgba(255,255,255,.35);color:#fff;padding:9px 18px;font-size:13px;letter-spacing:.1em;transition:background .25s,color .25s}
-.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:#fff;color:var(--midnight)}
+.top{background:#fff;color:var(--ink);border-bottom:1px solid #E3E8F2}
+.menu-btn{border:1px solid var(--midnight);color:var(--midnight);padding:9px 18px;font-size:13px;letter-spacing:.1em;transition:background .25s,color .25s}
+.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:var(--midnight);color:#fff}
 .tools{margin-left:auto}
 /* overlay */
 .overlay{position:fixed;inset:76px 0 0;z-index:49;background:var(--midnight);color:#fff;overflow:auto;clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
@@ -180,15 +206,15 @@ footer{background:var(--midnight);color:#AEB5C3;padding:72px 0 28px;font-size:13
 .ov-nav a{display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:clamp(22px,2.6vw,34px);font-weight:300;letter-spacing:.06em;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s,color .2s}
 .overlay.show .ov-nav a{opacity:1;transform:none}
 .overlay.show .ov-nav a:nth-child(2){transition-delay:.06s}.overlay.show .ov-nav a:nth-child(3){transition-delay:.12s}.overlay.show .ov-nav a:nth-child(4){transition-delay:.18s}.overlay.show .ov-nav a:nth-child(5){transition-delay:.24s}.overlay.show .ov-nav a:nth-child(6){transition-delay:.3s}
-.ov-nav em{font-family:var(--didone);font-size:15px;color:var(--vitrine)}
-.ov-nav a:hover{color:var(--vitrine)}
+.ov-nav em{font-family:var(--didone);font-size:15px;color:#A9BBEA}
+.ov-nav a:hover{color:#A9BBEA}
 .ov-side{color:#B9C0CE;font-size:14px;align-self:end}
 .ov-tel{display:block;font-family:var(--didone);font-size:44px;color:#fff;margin:6px 0}
 body.locked{overflow:hidden}
 
 /* hero v3 */
 .hero{position:relative}
-.hero-stage{position:relative;height:min(92vh,820px);min-height:560px;overflow:hidden}
+.hero-stage{position:relative;height:min(86vh,760px);min-height:540px;overflow:hidden}
 .slides{position:absolute;inset:0}
 .slide{position:absolute;top:50%;right:6%;width:min(52vw,660px);aspect-ratio:1/1;translate:0 -50%;opacity:0;transition:opacity 1.4s ease}
 .slide img{width:100%;height:100%;object-fit:cover;
@@ -199,7 +225,7 @@ body.locked{overflow:hidden}
 .slide figcaption{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-family:var(--didone);font-size:15px;color:#C9CDD6}
 .hero-text{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
 .hero-text>*{pointer-events:auto}
-.hero-kicker{font-size:14px;color:var(--vitrine);letter-spacing:.14em}
+.hero-kicker{font-size:14px;color:#A9BBEA;letter-spacing:.14em}
 .hero .word{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:clamp(48px,6.8vw,100px);line-height:1.15;text-shadow:0 4px 30px rgba(19,32,58,.6);letter-spacing:.04em;margin:18px 0 26px;min-height:1.2em;white-space:nowrap}
 .word .ch{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.18em);transition:opacity .9s ease,filter .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms)}
 .word.in .ch{opacity:1;filter:blur(0);transform:none}
@@ -215,6 +241,7 @@ body.locked{overflow:hidden}
 @keyframes fill{to{transform:scaleX(1)}}
 .pause{border:1px solid rgba(255,255,255,.4);color:#fff;font-size:12.5px;padding:8px 16px}
 .pause:hover{background:#fff;color:var(--midnight)}
+.feature .scroll-cue{display:none}
 .scroll-cue{position:absolute;z-index:2;left:50%;bottom:28px;translate:-50% 0;font-family:var(--didone);font-style:italic;font-size:12px;color:#8E97AA;display:flex;flex-direction:column;align-items:center;gap:8px}
 .scroll-cue::after{content:"";width:1px;height:40px;background:linear-gradient(#8E97AA,transparent);animation:cue 2s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -222,10 +249,10 @@ body.locked{overflow:hidden}
 /* marquee */
 .mq{background:var(--midnight);overflow:hidden;padding:26px 0;border-top:1px solid rgba(255,255,255,.08)}
 .mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
-.mq span{font-family:var(--didone);font-size:clamp(54px,8vw,110px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(198,180,151,.55);padding-right:.4em}
+.mq span{font-family:var(--didone);font-size:clamp(54px,8vw,110px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.45);padding-right:.4em}
 .mq-light{background:var(--stone);border:0}
 .mq-light .mq-track{animation-direction:reverse;animation-duration:46s}
-.mq-light span{-webkit-text-stroke:1px rgba(19,32,58,.35)}
+.mq-light span{-webkit-text-stroke:1px rgba(26,52,120,.4)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* about with orbs */
@@ -242,11 +269,14 @@ body.locked{overflow:hidden}
 .rv-text{opacity:0;filter:blur(10px);transform:translateY(14px);transition:opacity 1s ease,filter 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv-text.in{opacity:1;filter:none;transform:none}
 
-.totop{position:fixed;right:18px;bottom:84px;z-index:60;width:52px;height:52px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(19,32,58,.18);opacity:0;pointer-events:none;transition:opacity .3s}
+.totop{position:fixed;right:18px;bottom:84px;z-index:60;width:52px;height:52px;background:#fff;border:1px solid #E3E8F2;display:grid;place-items:center;box-shadow:0 6px 18px rgba(19,32,58,.18);opacity:0;pointer-events:none;transition:opacity .3s}
 .totop.show{opacity:1;pointer-events:auto}
 .totop svg{width:20px;height:20px;stroke:var(--midnight);fill:none;stroke-width:1.6}
 
 @media (max-width:1080px){
+  .still-in{grid-template-columns:1fr;min-height:0}
+  .still-img{order:-1;width:min(560px,90%);justify-self:center}
+  .promise-w ul{grid-template-columns:1fr 1fr}
   .hero-stage{height:auto;min-height:0;padding:0 0 96px}
   .slides{position:relative;height:min(82vw,600px)}
   .slide{right:auto;left:50%;width:min(84vw,600px);translate:-50% -50%}
@@ -289,6 +319,9 @@ body.locked{overflow:hidden}
   .sc-foot{flex-direction:column;align-items:flex-start;gap:12px}
   .promise ul{grid-template-columns:1fr 1fr}
   .promise li{padding:14px 0;font-size:12.5px}
+  .still{padding-top:24px}
+  .still h1{font-size:8vw}
+  .promise-w li{padding:14px 0;font-size:12.5px}
   .showcase,.sec,.picks-sec{padding:64px 0}
   .sc-head h2,.sec h2{font-size:24px}
   .arrows{display:none}
@@ -301,7 +334,7 @@ body.locked{overflow:hidden}
   .bt:first-child{grid-column:1/-1;aspect-ratio:4/3}
   .bt span{font-size:26px}
   .picks{gap:18px}
-  .store .big-tel{font-size:32px}
+  .store .big-tel{color:var(--brass);font-size:32px}
   .notice .w{flex-direction:column;gap:2px}
   .ft{grid-template-columns:1fr 1fr}
   .ft>div:first-child{grid-column:1/-1}
@@ -346,28 +379,24 @@ body.locked{overflow:hidden}
   </div>
 </div>
 
-<section class="hero" id="hero" aria-roledescription="スライドショー" aria-label="おすすめの時計">
-  <div class="hero-stage">
-    <div class="slides" id="slides">
-      <figure class="slide on" data-word="白の、輝き。" data-label="Chanel J12"><img src="https://royce.cc/wp-content/uploads/2014/06/chanel_034.jpg" alt="シャネル J12 H1707 ダイヤ"><figcaption>Chanel J12 H1707　¥2,950,000（中古）</figcaption></figure>
-      <figure class="slide" data-word="受け継ぐ、一本。" data-label="Rolex"><img src="https://royce.cc/wp-content/uploads/2026/05/S__547119108.jpg" alt="ロレックス 69173 デイトジャスト"><figcaption>Rolex 69173 Datejust　¥975,000（中古）</figcaption></figure>
-      <figure class="slide" data-word="ほかに、ない。" data-label="Jacob &amp; Co."><img src="https://royce.cc/wp-content/uploads/2019/06/CIMG7637.jpg" alt="ジェイコブ JC-E8 エピック2"><figcaption>Jacob &amp; Co. JC-E8 Epic II　¥1,285,000</figcaption></figure>
-      <figure class="slide" data-word="光を、まとう。" data-label="Jewelry"><img src="https://royce.cc/wp-content/uploads/2026/11/labo003a.jpg" alt="ラボグロウンダイヤモンド テニスネックレス"><figcaption>Lab-grown Diamond Tennis Necklace　¥6,500,000</figcaption></figure>
-    </div>
-    <div class="w hero-text">
-      <p class="hero-kicker">上野・御徒町のブランド時計店</p>
-      <h1 class="word" id="word" aria-live="polite">白の、輝き。</h1>
-      <p class="hero-lead">ロレックス、シャネル、ジェイコブをはじめ、新品と中古のブランド時計をリーズナブルな価格で。</p>
+<section class="still" id="hero">
+  <div class="w still-in">
+    <div>
+      <p class="kicker">上野・御徒町のブランド時計店</p>
+      <h1><span>新作からレア物まで。</span><span>時計は、手に取って</span><span>選ぶもの。</span></h1>
+      <p class="lead">ロレックス、シャネル、ジェイコブをはじめ、新品と中古のブランド時計をリーズナブルな価格で取り揃えています。</p>
       <p class="status" id="status"><i></i><span>営業時間 月〜土・祝 11:00〜18:00</span></p>
+      <div class="cta">
+        <a class="btn fill" href="#new">新着腕時計を見る</a>
+        <a class="btn line" href="#shop">お店への行き方</a>
+      </div>
     </div>
-    <p class="vlabel" id="vlabel" aria-hidden="true">Chanel J12</p>
-    <div class="hero-ctrl">
-      <div class="dots" id="dots"></div>
-      <button class="pause" id="pause" type="button">停止</button>
-    </div>
-    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span></div>
+    <figure class="still-img">
+      <img src="https://royce.cc/wp-content/uploads/2014/06/chanel_034.jpg" alt="シャネル J12 H1707 41mm セラミック クロノ ダイヤ">
+      <figcaption><b>Chanel J12 H1707</b>41mm セラミック クロノ ダイヤ（中古）¥2,950,000</figcaption>
+    </figure>
   </div>
-  <div class="promise">
+  <div class="promise-w">
     <ul class="w">
       <li><b>送料無料</b>全国一律、最短1〜2日でお届け</li>
       <li><b>新品3年・中古1年保証</b>一部商品を除く</li>
@@ -377,16 +406,14 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
-<div class="mq" aria-hidden="true"><div class="mq-track"><span>Royce Japan　Ueno Okachimachi　Since 1993　</span><span>Royce Japan　Ueno Okachimachi　Since 1993　</span></div></div>
 
-<section class="about" id="about">
-  <img class="orb orb-a" data-speed="-0.12" src="https://royce.cc/wp-content/uploads/2013/10/roycetenpo1.jpg" alt="" loading="lazy">
-  <img class="orb orb-b" data-speed="0.10" src="https://royce.cc/wp-content/uploads/2026/05/S__547119109.jpg" alt="" loading="lazy">
-  <img class="orb orb-c" data-speed="-0.06" src="https://royce.cc/wp-content/uploads/2026/11/labo002-1.jpg" alt="" loading="lazy">
-  <div class="w about-in">
-    <h2 class="rv-text">1993年の創業から、<br>御徒町で。</h2>
-    <p>株式会社ロイスジャパンは、1993年に設立したブランド時計の専門店です。新品から中古、レアなモデル、ジュエリーまで、店頭で実物を手に取って選んでいただけます。</p>
-    <p>ご購入後のブレス調整や保証、ショッピングローンのご相談まで、ひとりのお客様に長くお付き合いできる店でありたいと考えています。</p>
+<section class="sec">
+  <div class="w split news">
+    <h2 class="rv-text">お知らせ</h2>
+    <div>
+      <ul><li><a href="#"><time>2026.12.11</time><span>年末・年始休業のお知らせ</span></a></li><li><a href="#"><time>2026.11.04</time><span>ビル停電検査による休業のお知らせ</span></a></li><li><a href="#"><time>2026.07.30</time><span>お盆期間休業のお知らせ</span></a></li><li><a href="#"><time>2026.06.27</time><span>台風7号8号接近に伴う短縮営業のお知らせ</span></a></li><li><a href="#"><time>2026.04.21</time><span>GW期間休業日のお知らせ</span></a></li></ul>
+      <a class="more" href="#">過去のお知らせ</a>
+    </div>
   </div>
 </section>
 
@@ -472,15 +499,44 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
-<section class="sec">
-  <div class="w split news">
-    <h2 class="rv-text">お知らせ</h2>
-    <div>
-      <ul><li><a href="#"><time>2026.12.11</time><span>年末・年始休業のお知らせ</span></a></li><li><a href="#"><time>2026.11.04</time><span>ビル停電検査による休業のお知らせ</span></a></li><li><a href="#"><time>2026.07.30</time><span>お盆期間休業のお知らせ</span></a></li><li><a href="#"><time>2026.06.27</time><span>台風7号8号接近に伴う短縮営業のお知らせ</span></a></li><li><a href="#"><time>2026.04.21</time><span>GW期間休業日のお知らせ</span></a></li></ul>
-      <a class="more" href="#">過去のお知らせ</a>
+<section class="hero feature" id="feature" aria-roledescription="スライドショー" aria-label="注目の一本">
+  <div class="w feature-head"><h2 class="rv-text">注目の一本</h2><p>いま店頭にある時計とジュエリーから。</p></div>
+  <div class="hero-stage">
+    <div class="slides" id="slides">
+      <figure class="slide on" data-word="白の、輝き。" data-label="Chanel J12"><img src="https://royce.cc/wp-content/uploads/2014/06/chanel_034.jpg" alt="シャネル J12 H1707 ダイヤ"><figcaption>Chanel J12 H1707　¥2,950,000（中古）</figcaption></figure>
+      <figure class="slide" data-word="受け継ぐ、一本。" data-label="Rolex"><img src="https://royce.cc/wp-content/uploads/2026/05/S__547119108.jpg" alt="ロレックス 69173 デイトジャスト"><figcaption>Rolex 69173 Datejust　¥975,000（中古）</figcaption></figure>
+      <figure class="slide" data-word="ほかに、ない。" data-label="Jacob &amp; Co."><img src="https://royce.cc/wp-content/uploads/2019/06/CIMG7637.jpg" alt="ジェイコブ JC-E8 エピック2"><figcaption>Jacob &amp; Co. JC-E8 Epic II　¥1,285,000</figcaption></figure>
+      <figure class="slide" data-word="光を、まとう。" data-label="Jewelry"><img src="https://royce.cc/wp-content/uploads/2026/11/labo003a.jpg" alt="ラボグロウンダイヤモンド テニスネックレス"><figcaption>Lab-grown Diamond Tennis Necklace　¥6,500,000</figcaption></figure>
     </div>
+    <div class="w hero-text">
+      <p class="hero-kicker">Royce Japan Selection</p>
+      <h1 class="word" id="word" aria-live="polite">白の、輝き。</h1>
+      <p class="hero-lead">気になる一本は、店頭で実物を手に取ってお確かめください。</p>
+      <a class="btn line" style="margin-top:26px;align-self:flex-start" href="#shop">お店への行き方</a>
+    </div>
+    <p class="vlabel" id="vlabel" aria-hidden="true">Chanel J12</p>
+    <div class="hero-ctrl">
+      <div class="dots" id="dots"></div>
+      <button class="pause" id="pause" type="button">停止</button>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span></div>
   </div>
 </section>
+
+<div class="mq" aria-hidden="true"><div class="mq-track"><span>Royce Japan　Ueno Okachimachi　Since 1993　</span><span>Royce Japan　Ueno Okachimachi　Since 1993　</span></div></div>
+
+<section class="about" id="about">
+  <img class="orb orb-a" data-speed="-0.12" src="https://royce.cc/wp-content/uploads/2013/10/roycetenpo1.jpg" alt="" loading="lazy">
+  <img class="orb orb-b" data-speed="0.10" src="https://royce.cc/wp-content/uploads/2026/05/S__547119109.jpg" alt="" loading="lazy">
+  <img class="orb orb-c" data-speed="-0.06" src="https://royce.cc/wp-content/uploads/2026/11/labo002-1.jpg" alt="" loading="lazy">
+  <div class="w about-in">
+    <h2 class="rv-text">1993年の創業から、<br>御徒町で。</h2>
+    <p>株式会社ロイスジャパンは、1993年に設立したブランド時計の専門店です。新品から中古、レアなモデル、ジュエリーまで、店頭で実物を手に取って選んでいただけます。</p>
+    <p>ご購入後のブレス調整や保証、ショッピングローンのご相談まで、ひとりのお客様に長くお付き合いできる店でありたいと考えています。</p>
+  </div>
+</section>
+
+
 
 <div class="mq mq-light" aria-hidden="true"><div class="mq-track"><span>Chanel　Rolex　Jacob &amp; Co.　Cartier　Bvlgari　Hublot　Panerai　Omega　Franck Muller　</span><span>Chanel　Rolex　Jacob &amp; Co.　Cartier　Bvlgari　Hublot　Panerai　Omega　Franck Muller　</span></div></div>
 
@@ -559,7 +615,7 @@ body.locked{overflow:hidden}
     <div class="copy"><span>個人情報の取り扱い／特定商取引法に基づく表記</span><span>© ROYCE JAPAN CO.,LTD.（リニューアル提案用カンプ）</span></div>
   </div>
 </footer>
-<a class="totop" id="totop" href="#hero" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<a class="totop" id="totop" href="#top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <script>
 (function(){
@@ -590,7 +646,7 @@ body.locked{overflow:hidden}
   else sp.textContent=d===6?'本日の営業は終了しました（月曜 11:00 から）':'本日の営業は終了しました（明日 11:00 から）';
 
   // hero slideshow with kinetic words
-  var hero=document.getElementById('hero'),slides=[].slice.call(document.querySelectorAll('.slide'));
+  var hero=document.getElementById('feature'),slides=[].slice.call(document.querySelectorAll('.slide'));
   var word=document.getElementById('word'),vlabel=document.getElementById('vlabel'),dots=document.getElementById('dots'),pause=document.getElementById('pause');
   var DUR=6000,idx=0,timer=null,playing=!reduce;
   function split(t){word.innerHTML='';[].forEach.call(t,function(c,k){var e=document.createElement('span');e.className='ch';e.style.setProperty('--i',k);e.textContent=c;word.appendChild(e)});void word.offsetWidth;word.classList.remove('out');word.classList.add('in')}
